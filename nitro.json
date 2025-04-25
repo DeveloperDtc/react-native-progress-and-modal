@@ -1,0 +1,17 @@
+{
+  "cxxNamespace": ["datacomvn_progressandmodal"],
+  "ios": {
+    "iosModuleName": "ProgressAndModal"
+  },
+  "android": {
+    "androidNamespace": ["datacomvn","progressandmodal"],
+    "androidCxxLibName": "datacomvn_progressandmodal"
+  },
+  "autolinking": {
+    "ProgressAndModal": {
+      "swift": "ProgressAndModal",
+      "kotlin": "ProgressAndModal"
+    }
+  },
+  "ignorePaths": ["node_modules"]
+}
