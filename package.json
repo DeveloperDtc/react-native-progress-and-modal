@@ -13,8 +13,7 @@
     "./package.json": "./package.json"
   },
   "files": [
-    "src",
-    "lib",
+    "lib/**/*",
     "android",
     "ios",
     "cpp",
