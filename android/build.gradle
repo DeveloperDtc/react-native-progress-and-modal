@@ -22,7 +22,7 @@ def reactNativeArchitectures() {
 
 apply plugin: "com.android.library"
 apply plugin: "kotlin-android"
-apply from: '../nitrogen/generated/android/datacomvn_progressandmodal+autolinking.gradle'
+apply from: '../nitrogen/generated/android/progressandmodal+autolinking.gradle'
 
 apply plugin: "com.facebook.react"
 
@@ -41,7 +41,7 @@ def supportsNamespace() {
 
 android {
   if (supportsNamespace()) {
-    namespace "com.margelo.nitro.datacomvn.progressandmodal"
+    namespace "com.margelo.nitro.progressandmodal"
 
     sourceSets {
       main {

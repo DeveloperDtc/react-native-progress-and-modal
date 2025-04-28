@@ -1,4 +1,4 @@
-package com.datacomvn.progressandmodal
+package com.progressandmodal
 
 import com.facebook.react.TurboReactPackage
 import com.facebook.react.bridge.NativeModule
@@ -16,7 +16,7 @@ class ProgressAndModalPackage : TurboReactPackage() {
 
     companion object {
         init {
-            System.loadLibrary("datacomvn_progressandmodal")
+            System.loadLibrary("progressandmodal")
         }
     }
 }

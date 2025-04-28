@@ -1,6 +1,6 @@
 #include <jni.h>
-#include "datacomvn_progressandmodalOnLoad.hpp"
+#include "progressandmodalOnLoad.hpp"
 
 JNIEXPORT jint JNICALL JNI_OnLoad(JavaVM* vm, void*) {
-  return margelo::nitro::datacomvn_progressandmodal::initialize(vm);
+  return margelo::nitro::progressandmodal::initialize(vm);
 }

@@ -1,0 +1,246 @@
+package com.margelo.nitro.progressandmodal
+
+import android.app.Activity
+import android.content.Context
+import android.view.Gravity
+import android.view.ViewGroup
+import android.view.animation.AlphaAnimation
+import android.view.animation.Animation
+import android.widget.FrameLayout
+import android.widget.LinearLayout
+import android.widget.ProgressBar
+import android.widget.TextView
+import androidx.core.graphics.toColorInt
+import com.airbnb.lottie.LottieAnimationView
+import com.airbnb.lottie.LottieDrawable
+import com.facebook.proguard.annotations.DoNotStrip
+import com.margelo.nitro.NitroModules
+import android.util.TypedValue
+
+@DoNotStrip
+class ProgressAndModal : HybridProgressAndModalSpec() {
+  private val loadingViewTag = 9999
+  private val lottieViewTag = 9998
+
+  private fun getActivity(): Activity? {
+    val context = NitroModules.applicationContext ?: return null
+    return context.currentActivity
+  }
+
+  private fun showViewWithAnimation(view: android.view.View) {
+    val fadeIn = AlphaAnimation(0f, 1f)
+    fadeIn.duration = 250
+    fadeIn.fillAfter = true
+    view.startAnimation(fadeIn)
+  }
+
+  private fun hideViewWithAnimation(view: android.view.View, onComplete: () -> Unit) {
+    val fadeOut = AlphaAnimation(1f, 0f)
+    fadeOut.duration = 250
+    fadeOut.fillAfter = true
+    fadeOut.setAnimationListener(object : Animation.AnimationListener {
+      override fun onAnimationStart(animation: Animation?) {}
+      override fun onAnimationRepeat(animation: Animation?) {}
+      override fun onAnimationEnd(animation: Animation?) {
+        onComplete()
+      }
+    })
+    view.startAnimation(fadeOut)
+  }
+
+  fun pxToDp(context: Context, px: Float): Float {
+    return TypedValue.applyDimension(
+      TypedValue.COMPLEX_UNIT_DIP,
+      px,
+      context.resources.displayMetrics
+    )
+  }
+
+  override fun showLoading() {
+    val activity = getActivity() ?: return
+    activity.runOnUiThread {
+      val rootView = activity.window.decorView as ViewGroup
+
+      // Remove existing loading view if present
+      rootView.findViewWithTag<FrameLayout>(loadingViewTag)?.let {
+        rootView.removeView(it)
+      }
+
+      val loadingView = FrameLayout(activity).apply {
+        tag = loadingViewTag
+        setBackgroundColor("#29000000".toColorInt())
+        isClickable = true
+        isFocusable = true
+        layoutParams = FrameLayout.LayoutParams(
+          ViewGroup.LayoutParams.MATCH_PARENT,
+          ViewGroup.LayoutParams.MATCH_PARENT
+        ).apply {
+          gravity = Gravity.CENTER  // Canh giữa loadingView
+        }
+      }
+
+      val progressBar = ProgressBar(activity).apply {
+        layoutParams = FrameLayout.LayoutParams(
+          ViewGroup.LayoutParams.WRAP_CONTENT,
+          ViewGroup.LayoutParams.WRAP_CONTENT
+        ).apply {
+          gravity = Gravity.CENTER
+        }
+      }
+
+      loadingView.addView(progressBar)
+      rootView.addView(loadingView)
+      showViewWithAnimation(loadingView)
+    }
+  }
+
+  override fun hideLoading() {
+    val activity = getActivity() ?: return
+    activity.runOnUiThread {
+      val rootView = activity.window.decorView as ViewGroup
+      rootView.findViewWithTag<FrameLayout>(loadingViewTag)?.let { loadingView ->
+        hideViewWithAnimation(loadingView) {
+          rootView.removeView(loadingView)
+        }
+      }
+    }
+  }
+
+  override fun showLottie(params: LottieLoadingParams) {
+    val activity = getActivity() ?: return
+    activity.runOnUiThread {
+      val rootView = activity.window.decorView as ViewGroup
+
+      // Remove existing lottie view if present
+      rootView.findViewWithTag<FrameLayout>(lottieViewTag)?.let {
+        rootView.removeView(it)
+      }
+
+      val lottieView = FrameLayout(activity).apply {
+        tag = lottieViewTag
+        setBackgroundColor("#52000000".toColorInt())
+        isClickable = true
+        isFocusable = true
+        layoutParams = FrameLayout.LayoutParams(
+          ViewGroup.LayoutParams.MATCH_PARENT,
+          ViewGroup.LayoutParams.MATCH_PARENT
+        ).apply {
+          gravity = Gravity.CENTER  // Canh giữa lottieView
+        }
+      }
+
+      val containerView = LinearLayout(activity).apply {
+        orientation = LinearLayout.VERTICAL
+        background = android.graphics.drawable.GradientDrawable().apply {
+          cornerRadius = pxToDp(activity, 12f)
+          setColor("#F3F4F6".toColorInt())
+        }
+        layoutParams = FrameLayout.LayoutParams(
+          ViewGroup.LayoutParams.WRAP_CONTENT,
+          ViewGroup.LayoutParams.WRAP_CONTENT
+        ).apply {
+          gravity = Gravity.CENTER  // Canh giữa containerView
+        }
+        setPadding(pxToDp(activity, 16f).toInt(), pxToDp(activity, 16f).toInt(), pxToDp(activity, 16f).toInt(), pxToDp(activity, 16f).toInt())
+      }
+
+      // Add Lottie animation
+      val lottieFileName = if (params.lottie.endsWith(".json")) params.lottie else "${params.lottie}.json"
+      val animationView = LottieAnimationView(activity).apply {
+        tag = "animation"
+        setAnimation(lottieFileName)
+        repeatCount = LottieDrawable.INFINITE
+        speed = 2f
+        layoutParams = LinearLayout.LayoutParams(728, 288).apply {
+          gravity = Gravity.CENTER_HORIZONTAL
+          topMargin = pxToDp(activity, 8f).toInt()
+        }
+        playAnimation()
+      }
+      containerView.addView(animationView)
+
+      // Add title if present
+      if (params.title != null) {
+        val titleView = TextView(activity).apply {
+          tag = "title"
+          text = params.title
+          textSize = 20f
+          setTextColor("#030712".toColorInt())
+          gravity = Gravity.CENTER
+          layoutParams = LinearLayout.LayoutParams(
+            ViewGroup.LayoutParams.WRAP_CONTENT,
+            ViewGroup.LayoutParams.WRAP_CONTENT
+          ).apply {
+            gravity = Gravity.CENTER_HORIZONTAL
+            topMargin = 32
+          }
+        }
+        containerView.addView(titleView)
+      }
+
+      // Add subtitle if present
+      if (params.subtitle != null) {
+        val subtitleView = TextView(activity).apply {
+          tag = "subtitle"
+          text = params.subtitle
+          textSize = 14f
+          setTextColor("#6B7280".toColorInt())
+          gravity = Gravity.CENTER
+          layoutParams = LinearLayout.LayoutParams(
+            ViewGroup.LayoutParams.WRAP_CONTENT,
+            ViewGroup.LayoutParams.WRAP_CONTENT
+          ).apply {
+            gravity = Gravity.CENTER_HORIZONTAL
+            topMargin = 32
+          }
+        }
+        containerView.addView(subtitleView)
+      }
+
+      lottieView.addView(containerView)
+      rootView.addView(lottieView)
+      showViewWithAnimation(lottieView)
+    }
+  }
+
+  override fun hideLottie(params: LottieLoadingParams) {
+    val activity = getActivity() ?: return
+    activity.runOnUiThread {
+      val rootView = activity.window.decorView as ViewGroup
+      rootView.findViewWithTag<FrameLayout>(lottieViewTag)?.let { lottieView ->
+
+        val containerView = lottieView.getChildAt(0) as? LinearLayout ?: return@let
+
+        // Update title if present
+        if (params.title != null) {
+          containerView.findViewWithTag<TextView>("title")?.text = params.title
+        }
+
+        // Update subtitle if present
+        if (params.subtitle != null) {
+          containerView.findViewWithTag<TextView>("subtitle")?.text = params.subtitle
+        }
+
+        val animationFileName = if (params.lottie.endsWith(".json")) params.lottie else "${params.lottie}.json"
+
+        // Update animation
+        containerView.findViewWithTag<LottieAnimationView>("animation")?.apply {
+          setAnimation(animationFileName)
+          repeatCount = 0
+          speed = 1f
+          playAnimation()
+          addAnimatorListener(object : android.animation.Animator.AnimatorListener {
+            override fun onAnimationStart(animation: android.animation.Animator) {}
+            override fun onAnimationEnd(animation: android.animation.Animator) {
+              hideViewWithAnimation(lottieView) {
+                rootView.removeView(lottieView)
+              }
+            }
+            override fun onAnimationCancel(animation: android.animation.Animator) {}
+            override fun onAnimationRepeat(animation: android.animation.Animator) {}
+          })
+        }
+      }
+    }
+  }
+}

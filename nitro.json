@@ -1,11 +1,11 @@
 {
-  "cxxNamespace": ["datacomvn_progressandmodal"],
+  "cxxNamespace": ["progressandmodal"],
   "ios": {
     "iosModuleName": "ProgressAndModal"
   },
   "android": {
-    "androidNamespace": ["datacomvn","progressandmodal"],
-    "androidCxxLibName": "datacomvn_progressandmodal"
+    "androidNamespace": ["progressandmodal"],
+    "androidCxxLibName": "progressandmodal"
   },
   "autolinking": {
     "ProgressAndModal": {
