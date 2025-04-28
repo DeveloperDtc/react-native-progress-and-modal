@@ -49,7 +49,7 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@babel/core@npm:^7.11.6, @babel/core@npm:^7.12.3, @babel/core@npm:^7.20.0, @babel/core@npm:^7.23.9, @babel/core@npm:^7.24.7, @babel/core@npm:^7.25.2":
+"@babel/core@npm:^7.11.6, @babel/core@npm:^7.12.3, @babel/core@npm:^7.20.0, @babel/core@npm:^7.23.9, @babel/core@npm:^7.24.7, @babel/core@npm:^7.25.2, @babel/core@npm:^7.26.10":
   version: 7.26.10
   resolution: "@babel/core@npm:7.26.10"
   dependencies:
@@ -1338,7 +1338,7 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@babel/preset-env@npm:^7.25.2, @babel/preset-env@npm:^7.25.3":
+"@babel/preset-env@npm:^7.25.2, @babel/preset-env@npm:^7.25.3, @babel/preset-env@npm:^7.26.9":
   version: 7.26.9
   resolution: "@babel/preset-env@npm:7.26.9"
   dependencies:
@@ -1779,6 +1779,8 @@ __metadata:
   version: 0.0.0-use.local
   resolution: "@datacomvn/progress-and-modal@workspace:."
   dependencies:
+    "@babel/core": ^7.26.10
+    "@babel/preset-env": ^7.26.9
     "@commitlint/config-conventional": ^19.6.0
     "@eslint/compat": ^1.2.7
     "@eslint/eslintrc": ^3.3.0
@@ -1787,6 +1789,7 @@ __metadata:
     "@react-native/eslint-config": ^0.78.0
     "@release-it/conventional-changelog": ^9.0.2
     "@types/jest": ^29.5.5
+    "@types/node": ^22.15.3
     "@types/react": ^19.0.0
     commitlint: ^19.6.1
     del-cli: ^5.1.0
@@ -1794,19 +1797,19 @@ __metadata:
     eslint-config-prettier: ^10.1.1
     eslint-plugin-prettier: ^5.2.3
     jest: ^29.7.0
-    nitro-codegen: ^0.22.1
+    nitro-codegen: ^0.25.2
     prettier: ^3.0.3
     react: 19.0.0
     react-native: 0.78.2
-    react-native-builder-bob: ^0.40.5
-    react-native-nitro-modules: ^0.22.1
+    react-native-builder-bob: latest
+    react-native-nitro-modules: ^0.25.2
     release-it: ^17.10.0
     turbo: ^1.10.7
     typescript: ^5.2.2
   peerDependencies:
     react: "*"
     react-native: "*"
-    react-native-nitro-modules: ^0.22.1
+    react-native-nitro-modules: ^0.25.2
   languageName: unknown
   linkType: soft
 
@@ -3283,6 +3286,15 @@ __metadata:
   dependencies:
     undici-types: ~6.21.0
   checksum: 4602e8689375b07247dcd355ee50597e4c5bab2420b2b94b3e201a0d20c4ff88a3abcd5792ab33ae58fe3a49d6d858a6b59a0b45a2bf069386e5a1652696b6aa
+  languageName: node
+  linkType: hard
+
+"@types/node@npm:^22.15.3":
+  version: 22.15.3
+  resolution: "@types/node@npm:22.15.3"
+  dependencies:
+    undici-types: ~6.21.0
+  checksum: 26618a9fdfb84de3841e898b7c5fd372e1c0bdb9adc3ec71c12c38dd07d4e73da14681924919d27ff509ebf3714b8de941a21f51c26146cc8aaae31561ca7a5c
   languageName: node
   linkType: hard
 
@@ -9726,18 +9738,18 @@ __metadata:
   languageName: node
   linkType: hard
 
-"nitro-codegen@npm:^0.22.1":
-  version: 0.22.1
-  resolution: "nitro-codegen@npm:0.22.1"
+"nitro-codegen@npm:^0.25.2":
+  version: 0.25.2
+  resolution: "nitro-codegen@npm:0.25.2"
   dependencies:
     chalk: ^5.3.0
-    react-native-nitro-modules: ^0.22.1
+    react-native-nitro-modules: ^0.25.2
     ts-morph: ^25.0.0
     yargs: ^17.7.2
     zod: ^3.23.8
   bin:
     nitro-codegen: lib/index.js
-  checksum: 7de9d3e965722e5a88cba32e73bb15426d2078148788292c4ff990e827524f1b750d6dc3172b06166d0357aba9bd71b462d170abe32592e345e4015b170df198
+  checksum: 5ae8ef9a535ae9ef08e920cea9700c81483926ab0df27f9251836a4728a921f7db41dab6fbee89d45ae44ce1c82a40c465d0d6e8607444b3b7feef8f86830056
   languageName: node
   linkType: hard
 
@@ -10750,7 +10762,7 @@ __metadata:
   languageName: node
   linkType: hard
 
-"react-native-builder-bob@npm:^0.40.5":
+"react-native-builder-bob@npm:^0.40.5, react-native-builder-bob@npm:latest":
   version: 0.40.6
   resolution: "react-native-builder-bob@npm:0.40.6"
   dependencies:
@@ -10789,6 +10801,16 @@ __metadata:
     react: "*"
     react-native: "*"
   checksum: 0a87d0aa8b901e4ad7b19f00c5b27048dd70c44345e9f94ddde98ab0f53394f612351f820ec798cb8b697ec2d10b99c1848b8456e20a53466258ac1cdac86daf
+  languageName: node
+  linkType: hard
+
+"react-native-nitro-modules@npm:^0.25.2":
+  version: 0.25.2
+  resolution: "react-native-nitro-modules@npm:0.25.2"
+  peerDependencies:
+    react: "*"
+    react-native: "*"
+  checksum: 3b61943021fda1fb34235037020d360dabef33cb4b6fe217b070f7500e3976c0acc6a1bd9dcfe212a704723d23ef7c21ec7c75c240d980daab0a95936aae6bb9
   languageName: node
   linkType: hard
 

@@ -1,6 +1,6 @@
 {
   "name": "@datacomvn/progress-and-modal",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Progress dialog and modal confirm of B2C App of Datacom Vietnam",
   "source": "./src/index.tsx",
   "main": "./lib/module/index.js",
@@ -29,7 +29,10 @@
     "!**/__tests__",
     "!**/__fixtures__",
     "!**/__mocks__",
-    "!**/.*"
+    "!**/.*",
+    "!/src",
+    "!example",
+    "!.github"
   ],
   "scripts": {
     "example": "yarn workspace @datacomvn/progress-and-modal-example",
@@ -44,7 +47,11 @@
   "keywords": [
     "react-native",
     "ios",
-    "android"
+    "android",
+    "progress-and-modal",
+    "datacom",
+    "nitro-module",
+    "react-native-nitro-modules"
   ],
   "repository": {
     "type": "git",
@@ -57,9 +64,12 @@
   },
   "homepage": "https://github.com/DeveloperDtc/react-native-progress-and-modal#readme",
   "publishConfig": {
-    "registry": "https://registry.npmjs.org/"
+    "registry": "https://registry.npmjs.org/",
+    "access": "public"
   },
   "devDependencies": {
+    "@babel/core": "^7.26.10",
+    "@babel/preset-env": "^7.26.9",
     "@commitlint/config-conventional": "^19.6.0",
     "@eslint/compat": "^1.2.7",
     "@eslint/eslintrc": "^3.3.0",
@@ -68,6 +78,7 @@
     "@react-native/eslint-config": "^0.78.0",
     "@release-it/conventional-changelog": "^9.0.2",
     "@types/jest": "^29.5.5",
+    "@types/node": "^22.15.3",
     "@types/react": "^19.0.0",
     "commitlint": "^19.6.1",
     "del-cli": "^5.1.0",
@@ -75,12 +86,12 @@
     "eslint-config-prettier": "^10.1.1",
     "eslint-plugin-prettier": "^5.2.3",
     "jest": "^29.7.0",
-    "nitro-codegen": "^0.22.1",
+    "nitro-codegen": "^0.25.2",
     "prettier": "^3.0.3",
     "react": "19.0.0",
     "react-native": "0.78.2",
-    "react-native-builder-bob": "^0.40.5",
-    "react-native-nitro-modules": "^0.22.1",
+    "react-native-builder-bob": "latest",
+    "react-native-nitro-modules": "^0.25.2",
     "release-it": "^17.10.0",
     "turbo": "^1.10.7",
     "typescript": "^5.2.2"
@@ -88,7 +99,7 @@
   "peerDependencies": {
     "react": "*",
     "react-native": "*",
-    "react-native-nitro-modules": "^0.22.1"
+    "react-native-nitro-modules": "^0.25.2"
   },
   "workspaces": [
     "example"
@@ -99,11 +110,6 @@
     "modulePathIgnorePatterns": [
       "<rootDir>/example/node_modules",
       "<rootDir>/lib/"
-    ]
-  },
-  "commitlint": {
-    "extends": [
-      "@commitlint/config-conventional"
     ]
   },
   "release-it": {
