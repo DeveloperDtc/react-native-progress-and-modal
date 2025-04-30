@@ -1,4 +1,4 @@
-package com.progressandmodal
+package com.margelo.nitro.progressandmodal
 
 import com.facebook.react.TurboReactPackage
 import com.facebook.react.bridge.NativeModule
