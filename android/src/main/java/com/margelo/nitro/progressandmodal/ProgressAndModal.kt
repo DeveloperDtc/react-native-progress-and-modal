@@ -145,7 +145,7 @@ class ProgressAndModal : HybridProgressAndModalSpec() {
       }
 
       // Add Lottie animation
-      val lottieFileName = if (params.lottie.endsWith(".json")) params.lottie else "${params.lottie}.json"
+      val lottieFileName = if (params.lottie.endsWith(".json")) "lotties/${params.lottie}" else "lotties/${params.lottie}.json"
       val animationView = LottieAnimationView(activity).apply {
         tag = "animation"
         setAnimation(lottieFileName)
@@ -221,7 +221,7 @@ class ProgressAndModal : HybridProgressAndModalSpec() {
           containerView.findViewWithTag<TextView>("subtitle")?.text = params.subtitle
         }
 
-        val animationFileName = if (params.lottie.endsWith(".json")) params.lottie else "${params.lottie}.json"
+        val animationFileName = if (params.lottie.endsWith(".json")) "lotties/${params.lottie}" else "lotties/${params.lottie}.json"
 
         // Update animation
         containerView.findViewWithTag<LottieAnimationView>("animation")?.apply {

@@ -7,9 +7,9 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
-		0079C53A2DBD3F09003722E7 /* loading.json in Resources */ = {isa = PBXBuildFile; fileRef = 0079C5382DBD3F09003722E7 /* loading.json */; };
-		0079C53B2DBD3F09003722E7 /* failed.json in Resources */ = {isa = PBXBuildFile; fileRef = 0079C5372DBD3F09003722E7 /* failed.json */; };
-		0079C53C2DBD3F09003722E7 /* done.json in Resources */ = {isa = PBXBuildFile; fileRef = 0079C5362DBD3F09003722E7 /* done.json */; };
+		00047E952DC36B470040BC2D /* failed.json in Resources */ = {isa = PBXBuildFile; fileRef = 00047E912DC36B470040BC2D /* failed.json */; };
+		00047E962DC36B470040BC2D /* done.json in Resources */ = {isa = PBXBuildFile; fileRef = 00047E902DC36B470040BC2D /* done.json */; };
+		00047E972DC36B470040BC2D /* loading.json in Resources */ = {isa = PBXBuildFile; fileRef = 00047E922DC36B470040BC2D /* loading.json */; };
 		0C80B921A6F3F58F76C31292 /* libPods-ProgressAndModalExample.a in Frameworks */ = {isa = PBXBuildFile; fileRef = 5DCACB8F33CDC322A6C60F78 /* libPods-ProgressAndModalExample.a */; };
 		13B07FBF1A68108700A75B9A /* Images.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 13B07FB51A68108700A75B9A /* Images.xcassets */; };
 		761780ED2CA45674006654EE /* AppDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = 761780EC2CA45674006654EE /* AppDelegate.swift */; };
@@ -18,9 +18,9 @@
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
-		0079C5362DBD3F09003722E7 /* done.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = done.json; sourceTree = "<group>"; };
-		0079C5372DBD3F09003722E7 /* failed.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = failed.json; sourceTree = "<group>"; };
-		0079C5382DBD3F09003722E7 /* loading.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = loading.json; sourceTree = "<group>"; };
+		00047E902DC36B470040BC2D /* done.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = done.json; sourceTree = "<group>"; };
+		00047E912DC36B470040BC2D /* failed.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = failed.json; sourceTree = "<group>"; };
+		00047E922DC36B470040BC2D /* loading.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = loading.json; sourceTree = "<group>"; };
 		13B07F961A680F5B00A75B9A /* ProgressAndModalExample.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = ProgressAndModalExample.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		13B07FB51A68108700A75B9A /* Images.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; name = Images.xcassets; path = ProgressAndModalExample/Images.xcassets; sourceTree = "<group>"; };
 		13B07FB61A68108700A75B9A /* Info.plist */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.plist.xml; name = Info.plist; path = ProgressAndModalExample/Info.plist; sourceTree = "<group>"; };
@@ -45,28 +45,28 @@
 /* End PBXFrameworksBuildPhase section */
 
 /* Begin PBXGroup section */
-		0079C5352DBD3EB1003722E7 /* Resources */ = {
+		00047E932DC36B470040BC2D /* lotties */ = {
 			isa = PBXGroup;
 			children = (
-				0079C5392DBD3F09003722E7 /* lottie */,
+				00047E902DC36B470040BC2D /* done.json */,
+				00047E912DC36B470040BC2D /* failed.json */,
+				00047E922DC36B470040BC2D /* loading.json */,
 			);
-			path = Resources;
+			path = lotties;
 			sourceTree = "<group>";
 		};
-		0079C5392DBD3F09003722E7 /* lottie */ = {
+		00047E942DC36B470040BC2D /* Resources */ = {
 			isa = PBXGroup;
 			children = (
-				0079C5362DBD3F09003722E7 /* done.json */,
-				0079C5372DBD3F09003722E7 /* failed.json */,
-				0079C5382DBD3F09003722E7 /* loading.json */,
+				00047E932DC36B470040BC2D /* lotties */,
 			);
-			path = lottie;
+			path = Resources;
 			sourceTree = "<group>";
 		};
 		13B07FAE1A68108700A75B9A /* ProgressAndModalExample */ = {
 			isa = PBXGroup;
 			children = (
-				0079C5352DBD3EB1003722E7 /* Resources */,
+				00047E942DC36B470040BC2D /* Resources */,
 				13B07FB51A68108700A75B9A /* Images.xcassets */,
 				761780EC2CA45674006654EE /* AppDelegate.swift */,
 				13B07FB61A68108700A75B9A /* Info.plist */,
@@ -184,9 +184,9 @@
 			buildActionMask = 2147483647;
 			files = (
 				81AB9BB82411601600AC10FF /* LaunchScreen.storyboard in Resources */,
-				0079C53A2DBD3F09003722E7 /* loading.json in Resources */,
-				0079C53B2DBD3F09003722E7 /* failed.json in Resources */,
-				0079C53C2DBD3F09003722E7 /* done.json in Resources */,
+				00047E952DC36B470040BC2D /* failed.json in Resources */,
+				00047E962DC36B470040BC2D /* done.json in Resources */,
+				00047E972DC36B470040BC2D /* loading.json in Resources */,
 				13B07FBF1A68108700A75B9A /* Images.xcassets in Resources */,
 				86E7B0167FE8D1E8EB320536 /* PrivacyInfo.xcprivacy in Resources */,
 			);
@@ -219,9 +219,13 @@
 			inputFileListPaths = (
 				"${PODS_ROOT}/Target Support Files/Pods-ProgressAndModalExample/Pods-ProgressAndModalExample-frameworks-${CONFIGURATION}-input-files.xcfilelist",
 			);
+			inputPaths = (
+			);
 			name = "[CP] Embed Pods Frameworks";
 			outputFileListPaths = (
 				"${PODS_ROOT}/Target Support Files/Pods-ProgressAndModalExample/Pods-ProgressAndModalExample-frameworks-${CONFIGURATION}-output-files.xcfilelist",
+			);
+			outputPaths = (
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 			shellPath = /bin/sh;
@@ -258,9 +262,13 @@
 			inputFileListPaths = (
 				"${PODS_ROOT}/Target Support Files/Pods-ProgressAndModalExample/Pods-ProgressAndModalExample-resources-${CONFIGURATION}-input-files.xcfilelist",
 			);
+			inputPaths = (
+			);
 			name = "[CP] Copy Pods Resources";
 			outputFileListPaths = (
 				"${PODS_ROOT}/Target Support Files/Pods-ProgressAndModalExample/Pods-ProgressAndModalExample-resources-${CONFIGURATION}-output-files.xcfilelist",
+			);
+			outputPaths = (
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 			shellPath = /bin/sh;
@@ -406,10 +414,7 @@
 					"-DFOLLY_CFG_NO_COROUTINES=1",
 					"-DFOLLY_HAVE_CLOCK_GETTIME=1",
 				);
-				OTHER_LDFLAGS = (
-					"$(inherited)",
-					" ",
-				);
+				OTHER_LDFLAGS = "$(inherited)  ";
 				REACT_NATIVE_PATH = "${PODS_ROOT}/../../node_modules/react-native";
 				SDKROOT = iphoneos;
 				SWIFT_ACTIVE_COMPILATION_CONDITIONS = "$(inherited) DEBUG";
@@ -478,10 +483,7 @@
 					"-DFOLLY_CFG_NO_COROUTINES=1",
 					"-DFOLLY_HAVE_CLOCK_GETTIME=1",
 				);
-				OTHER_LDFLAGS = (
-					"$(inherited)",
-					" ",
-				);
+				OTHER_LDFLAGS = "$(inherited)  ";
 				REACT_NATIVE_PATH = "${PODS_ROOT}/../../node_modules/react-native";
 				SDKROOT = iphoneos;
 				USE_HERMES = true;
