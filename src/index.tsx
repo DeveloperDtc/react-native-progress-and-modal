@@ -4,7 +4,23 @@ import type {
   ProgressAndModal as ProgressAndModalType,
 } from './ProgressAndModal.nitro';
 
-export const ProgressAndModal =
+const ProgressAndModal =
   NitroModules.createHybridObject<ProgressAndModalType>('ProgressAndModal');
 
 export type { LottieLoadingParams };
+
+export const showLoading = (params?: LottieLoadingParams) => {
+  if (params) {
+    ProgressAndModal.showLottie(params);
+  } else {
+    ProgressAndModal.showLoading();
+  }
+};
+
+export const hideLoading = (params?: LottieLoadingParams) => {
+  if (params) {
+    ProgressAndModal.hideLottie(params);
+  } else {
+    ProgressAndModal.hideLoading();
+  }
+};
