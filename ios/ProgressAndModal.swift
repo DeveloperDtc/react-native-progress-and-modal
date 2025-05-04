@@ -49,7 +49,7 @@ class ProgressAndModal: HybridProgressAndModalSpec {
       }
 
       let lottieView = UIView(frame: window.bounds)
-      lottieView.backgroundColor = UIColor.black.withAlphaComponent(0.32)
+      lottieView.backgroundColor = UIColor.black.withAlphaComponent(0.16)
       lottieView.tag = ProgressAndModal.lottieViewTag
       lottieView.alpha = 0.0
 
@@ -58,11 +58,24 @@ class ProgressAndModal: HybridProgressAndModalSpec {
       containerView.backgroundColor = UIColor(hex: "#F3F4F6")
       containerView.layer.cornerRadius = 12
       containerView.clipsToBounds = true
+      containerView.layoutMargins = UIEdgeInsets(
+        top: 16,
+        left: 16,
+        bottom: 16,
+        right: 16
+      )
       lottieView.addSubview(containerView)
       NSLayoutConstraint.activate([
-        containerView.centerXAnchor.constraint(equalTo: lottieView.centerXAnchor),
-        containerView.centerYAnchor.constraint(equalTo: lottieView.centerYAnchor),
-        containerView.widthAnchor.constraint(lessThanOrEqualToConstant: 300),
+        containerView.centerXAnchor.constraint(
+          equalTo: lottieView.centerXAnchor
+        ),
+        containerView.centerYAnchor.constraint(
+          equalTo: lottieView.centerYAnchor
+        ),
+        containerView.widthAnchor.constraint(
+          equalTo: lottieView.widthAnchor,
+          multiplier: 0.8
+        ),
       ])
 
       // 1. Add animationView (Lottie)
@@ -72,8 +85,13 @@ class ProgressAndModal: HybridProgressAndModalSpec {
         animView.translatesAutoresizingMaskIntoConstraints = false
         containerView.addSubview(animView)
         NSLayoutConstraint.activate([
-          animView.topAnchor.constraint(equalTo: containerView.topAnchor, constant: 16),
-          animView.centerXAnchor.constraint(equalTo: containerView.centerXAnchor),
+          animView.topAnchor.constraint(
+            equalTo: containerView.topAnchor,
+            constant: 16
+          ),
+          animView.centerXAnchor.constraint(
+            equalTo: containerView.centerXAnchor
+          ),
           animView.widthAnchor.constraint(equalToConstant: 182),
           animView.heightAnchor.constraint(equalToConstant: 72),
         ])
@@ -85,11 +103,18 @@ class ProgressAndModal: HybridProgressAndModalSpec {
       // 2. Title label
       var lastAnchor = animationView?.bottomAnchor ?? containerView.topAnchor
       if let title = params.title {
-        let titleLabel = self.makeLabel(text: title, fontSize: 20, weight: .semibold, colorHex: "#030712")
+        let titleLabel = self.makeLabel(
+          text: title,
+          fontSize: 20,
+          weight: .semibold,
+          colorHex: "#030712"
+        )
         containerView.addSubview(titleLabel)
         NSLayoutConstraint.activate([
           titleLabel.topAnchor.constraint(equalTo: lastAnchor, constant: 8),
-          titleLabel.centerXAnchor.constraint(equalTo: containerView.centerXAnchor),
+          titleLabel.centerXAnchor.constraint(
+            equalTo: containerView.centerXAnchor
+          ),
           titleLabel.widthAnchor.constraint(lessThanOrEqualToConstant: 250),
         ])
         lastAnchor = titleLabel.bottomAnchor
@@ -97,12 +122,19 @@ class ProgressAndModal: HybridProgressAndModalSpec {
 
       // 3. Subtitle label
       if let subtitle = params.subtitle {
-        let subtitleLabel = self.makeLabel(text: subtitle, fontSize: 14, weight: .medium, colorHex: "#6B7280")
+        let subtitleLabel = self.makeLabel(
+          text: subtitle,
+          fontSize: 14,
+          weight: .medium,
+          colorHex: "#6B7280"
+        )
         subtitleLabel.numberOfLines = 0
         containerView.addSubview(subtitleLabel)
         NSLayoutConstraint.activate([
           subtitleLabel.topAnchor.constraint(equalTo: lastAnchor, constant: 8),
-          subtitleLabel.centerXAnchor.constraint(equalTo: containerView.centerXAnchor),
+          subtitleLabel.centerXAnchor.constraint(
+            equalTo: containerView.centerXAnchor
+          ),
           subtitleLabel.widthAnchor.constraint(lessThanOrEqualToConstant: 250),
         ])
         lastAnchor = subtitleLabel.bottomAnchor
@@ -122,8 +154,13 @@ class ProgressAndModal: HybridProgressAndModalSpec {
   public func hideLottie(params: LottieLoadingParams) throws {
     DispatchQueue.main.async {
       guard let window = self.getKeyWindow() else { return }
-      guard let loadingView = window.viewWithTag(ProgressAndModal.lottieViewTag) else { return }
-      guard let containerView = loadingView.subviews.first(where: { $0.backgroundColor == UIColor(hex: "#F3F4F6") }) else {
+      guard let loadingView = window.viewWithTag(ProgressAndModal.lottieViewTag)
+      else { return }
+      guard
+        let containerView = loadingView.subviews.first(where: {
+          $0.backgroundColor == UIColor(hex: "#F3F4F6")
+        })
+      else {
         loadingView.fadeOutAndRemove()
         return
       }
@@ -142,7 +179,9 @@ class ProgressAndModal: HybridProgressAndModalSpec {
         subtitleLabel.text = subtitle
       }
 
-      if let animationView = containerView.subviews.first(where: { $0 is LottieAnimationView }) as? LottieAnimationView {
+      if let animationView = containerView.subviews.first(where: {
+        $0 is LottieAnimationView
+      }) as? LottieAnimationView {
         if let newAnimation = LottieAnimation.named(params.lottie) {
           animationView.animation = newAnimation
           animationView.loopMode = .playOnce
@@ -160,7 +199,12 @@ class ProgressAndModal: HybridProgressAndModalSpec {
     }
   }
 
-  private func makeLabel(text: String, fontSize: CGFloat, weight: UIFont.Weight, colorHex: String) -> UILabel {
+  private func makeLabel(
+    text: String,
+    fontSize: CGFloat,
+    weight: UIFont.Weight,
+    colorHex: String
+  ) -> UILabel {
     let label = UILabel()
     label.text = text
     label.font = .systemFont(ofSize: fontSize, weight: weight)
@@ -193,40 +237,46 @@ class ProgressAndModal: HybridProgressAndModalSpec {
 }
 
 extension UIView {
-    private func animateFade(
-        toAlpha: CGFloat,
-        transform: CGAffineTransform,
-        duration: TimeInterval,
-        options: UIView.AnimationOptions,
-        completion: ((Bool) -> Void)? = nil
-    ) {
-        UIView.animate(withDuration: duration, delay: 0, options: options, animations: {
-            self.alpha = toAlpha
-            self.transform = transform
-        }, completion: completion)
-    }
+  private func animateFade(
+    toAlpha: CGFloat,
+    transform: CGAffineTransform,
+    duration: TimeInterval,
+    options: UIView.AnimationOptions,
+    completion: ((Bool) -> Void)? = nil
+  ) {
+    UIView.animate(
+      withDuration: duration,
+      delay: 0,
+      options: options,
+      animations: {
+        self.alpha = toAlpha
+        self.transform = transform
+      },
+      completion: completion
+    )
+  }
 
-    func fadeIn(duration: TimeInterval = 0.25) {
-        self.alpha = 0.0
-        self.transform = CGAffineTransform(translationX: 0, y: 10)
-        animateFade(
-            toAlpha: 1.0,
-            transform: .identity,
-            duration: duration,
-            options: [.curveEaseOut]
-        )
-    }
+  func fadeIn(duration: TimeInterval = 0.25) {
+    self.alpha = 0.0
+    self.transform = CGAffineTransform(translationX: 0, y: 10)
+    animateFade(
+      toAlpha: 1.0,
+      transform: .identity,
+      duration: duration,
+      options: [.curveEaseOut]
+    )
+  }
 
-    func fadeOutAndRemove(duration: TimeInterval = 0.25) {
-        animateFade(
-            toAlpha: 0.0,
-            transform: CGAffineTransform(translationX: 0, y: 10),
-            duration: duration,
-            options: [.curveEaseIn]
-        ) { _ in
-            self.removeFromSuperview()
-        }
+  func fadeOutAndRemove(duration: TimeInterval = 0.25) {
+    animateFade(
+      toAlpha: 0.0,
+      transform: CGAffineTransform(translationX: 0, y: 10),
+      duration: duration,
+      options: [.curveEaseIn]
+    ) { _ in
+      self.removeFromSuperview()
     }
+  }
 }
 
 // MARK: - UIColor hex initializer

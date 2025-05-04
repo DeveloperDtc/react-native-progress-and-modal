@@ -1,28 +1,24 @@
-import { ProgressAndModal } from '@datacomvn/progress-and-modal';
-import { NavigationContainer, useNavigation } from '@react-navigation/native';
-import { createNativeStackNavigator } from '@react-navigation/native-stack';
+import { hideLoading, showLoading } from '@datacomvn/progress-and-modal';
 import { Button, StyleSheet, View } from 'react-native';
 
 function HomeScreen() {
-  const navigation = useNavigation();
-
-  const showLoading = () => {
-    ProgressAndModal.showLoading();
+  const _showLoading = () => {
+    showLoading();
 
     setTimeout(() => {
-      ProgressAndModal.hideLoading();
+      hideLoading();
     }, 1200);
   };
 
-  const showLottie = () => {
-    ProgressAndModal.showLottie({
+  const _showLottie = () => {
+    showLoading({
       lottie: 'loading',
       title: 'Loading...',
       subtitle: 'Please wait...',
     });
 
     setTimeout(() => {
-      ProgressAndModal.hideLottie({
+      hideLoading({
         lottie: 'failed',
         title: 'Failed',
         subtitle: 'Please try again',
@@ -32,73 +28,88 @@ function HomeScreen() {
 
   return (
     <View style={styles.container}>
-      <Button title="Show Loading" onPress={showLoading} />
-      <Button title="Show Lottie" onPress={showLottie} />
-      <Button
+      <Button title="Show Loading" onPress={_showLoading} />
+      <Button title="Show Lottie" onPress={_showLottie} />
+
+      {/* <Button
         title="Nav to FormSheet"
         // @ts-ignore
         onPress={() => navigation.navigate('FormSheet')}
-      />
+      /> */}
     </View>
   );
 }
 
-function FormSheetScreen() {
-  const navigation = useNavigation();
+// function FormSheetScreen() {
 
-  const showLoading = () => {
-    ProgressAndModal.showLoading();
+//   const _showLoading = () => {
+//     showLoading();
 
-    setTimeout(() => {
-      ProgressAndModal.hideLoading();
-    }, 1200);
-  };
+//     setTimeout(() => {
+//       hideLoading();
+//     }, 1200);
+//   };
 
-  const showLottie = () => {
-    ProgressAndModal.showLottie({
-      lottie: 'loading',
-      title: 'Loading...',
-      subtitle: 'Please wait...',
-    });
+//   const _showLottie = () => {
+//     showLoading({
+//       lottie: 'loading',
+//       title: 'Loading...',
+//       subtitle: 'Please wait...',
+//     });
 
-    setTimeout(() => {
-      ProgressAndModal.hideLottie({
-        lottie: 'done',
-        title: 'Failed',
-        subtitle: 'Please try again',
-      });
-    }, 3000);
-  };
+//     setTimeout(() => {
+//       hideLoading({
+//         lottie: 'done',
+//         title: 'Failed',
+//         subtitle: 'Please try again',
+//       });
+//     }, 3000);
+//   };
 
-  return (
-    <View style={styles.container}>
-      <Button title="Show Loading" onPress={showLoading} />
-      <Button title="Show Lottie" onPress={showLottie} />
-      <Button title="Back" onPress={() => navigation.goBack()} />
-    </View>
-  );
-}
+//   const _showConfirmModal = () => {
+//     showConfirmModal({
+//       image: 'alert_circle',
+//       title: 'Xuất vé lỗi',
+//       subtitle: 'Kiểm tra lại thông tin dưới đây',
+//       errorCode: '1234567890',
+//       errorMessage: 'Lỗi khi xuất vé',
+//       notice: 'Lưu ý: Vui lòng kiểm tra lại thông tin dưới đây',
+//       moreInfo: 'Chi tiết lỗi: Vui lòng kiểm tra lại thông tin dưới đây',
+//       cancelText: 'Đóng',
+//     });
+//   };
 
-const Stack = createNativeStackNavigator();
+//   return (
+//     <View style={styles.container}>
+//       <Button title="Show Loading" onPress={_showLoading} />
+//       <Button title="Show Lottie" onPress={_showLottie} />
+//       <Button title="Show Confirm Modal" onPress={_showConfirmModal} />
+//       <Button title="Back" onPress={() => navigation.goBack()} />
+//     </View>
+//   );
+// }
 
-function RootStack() {
-  return (
-    <Stack.Navigator>
-      <Stack.Screen name="Home" component={HomeScreen} />
-      <Stack.Screen
-        name="FormSheet"
-        component={FormSheetScreen}
-        options={{ presentation: 'formSheet', sheetAllowedDetents: [1.0] }}
-      />
-    </Stack.Navigator>
-  );
-}
+// const Stack = createNativeStackNavigator();
+
+// function RootStack() {
+//   return (
+//     <Stack.Navigator>
+//       <Stack.Screen name="Home" component={HomeScreen} />
+//       <Stack.Screen
+//         name="FormSheet"
+//         component={FormSheetScreen}
+//         options={{presentation: 'formSheet', sheetAllowedDetents: [1.0]}}
+//       />
+//     </Stack.Navigator>
+//   );
+// }
 
 export default function App() {
   return (
-    <NavigationContainer>
-      <RootStack />
-    </NavigationContainer>
+    <HomeScreen />
+    // <NavigationContainer>
+    //   <RootStack />
+    // </NavigationContainer>
   );
 }
 
