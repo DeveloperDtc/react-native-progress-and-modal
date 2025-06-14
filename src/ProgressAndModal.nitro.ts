@@ -11,6 +11,22 @@ export type LottieLoadingParams = {
   subtitle?: string;
 };
 
+export type ToastParams = {
+  message: string;
+  /**
+   * màu nền của toast
+   */
+  backgroundColor: string;
+  /**
+   * màu chữ của toast
+   */
+  textColor: string;
+  /**
+   * thời gian hiển thị toast (ms), mặc định là 2000
+   */
+  duration?: number;
+};
+
 export interface ProgressAndModal
   extends HybridObject<{ ios: 'swift'; android: 'kotlin' }> {
   /**
@@ -29,4 +45,6 @@ export interface ProgressAndModal
    * ẩn cái lottie
    */
   hideLottie(params: LottieLoadingParams): void;
+
+  showToast(params: ToastParams): void;
 }

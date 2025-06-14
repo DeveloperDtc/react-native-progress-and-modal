@@ -16,6 +16,7 @@ import com.airbnb.lottie.LottieDrawable
 import com.facebook.proguard.annotations.DoNotStrip
 import com.margelo.nitro.NitroModules
 import android.util.TypedValue
+import android.widget.Toast
 
 @DoNotStrip
 class ProgressAndModal : HybridProgressAndModalSpec() {
@@ -241,6 +242,18 @@ class ProgressAndModal : HybridProgressAndModalSpec() {
           })
         }
       }
+    }
+  }
+
+  override fun showToast(params: ToastParams) {
+    val activity = getActivity() ?: return
+    activity.runOnUiThread {
+      val ms = params.duration?.toLong() ?: 2000L
+      val toastDuration = if (ms <= 2000L) Toast.LENGTH_SHORT else Toast.LENGTH_LONG
+      val toast = Toast.makeText(activity, params.message, toastDuration)
+      toast.view?.setBackgroundColor(params.backgroundColor.toColorInt())
+      toast.view?.findViewById<TextView>(android.R.id.message)?.setTextColor(params.textColor.toColorInt())
+      toast.show()
     }
   }
 }

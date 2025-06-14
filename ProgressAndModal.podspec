@@ -16,6 +16,7 @@ Pod::Spec.new do |s|
   s.source_files = "ios/**/*.{h,m,mm,swift}"
 
   s.dependency 'lottie-ios'
+  s.dependency 'Toast-Swift'
 
   load 'nitrogen/generated/ios/ProgressAndModal+autolinking.rb'
   add_nitrogen_files(s)

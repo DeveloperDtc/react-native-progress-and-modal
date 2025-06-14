@@ -1,35 +1,158 @@
 # @datacomvn/progress-and-modal
 
-Progress dialog and modal confirm of B2C App of Datacom Vietnam
+Thư viện hiển thị Progress Loading, Lottie Loading và Toast dành cho React Native (ứng dụng B2C Datacom Vietnam), sử dụng Nitro Modules.
 
-## Installation
+## 🔧 Cài đặt
 
-```sh
+1. Cài đặt package chính và Nitro Modules:
+
+```bash
 npm install @datacomvn/progress-and-modal react-native-nitro-modules
-
-> `react-native-nitro-modules` is required as this library relies on [Nitro Modules](https://nitro.margelo.com/).
+# hoặc
+yarn add @datacomvn/progress-and-modal react-native-nitro-modules
 ```
 
-## Usage
+2. (iOS) Cài pods:
 
+```bash
+cd ios && pod install
+```
+
+> Chú ý: `react-native-nitro-modules` là bắt buộc vì thư viện này dựa trên Nitro Modules. Xem chi tiết tại: https://nitro.margelo.com/.
+
+## 🚀 Sử dụng
+
+### Import
 
 ```js
-import { multiply } from '@datacomvn/progress-and-modal';
-
-// ...
-
-const result = multiply(3, 7);
+import {
+  showLoading,
+  hideLoading,
+  showToast,
+} from '@datacomvn/progress-and-modal';
 ```
 
+### 1. Hiển thị Loading mặc định
 
-## Contributing
+- `showLoading()`: hiển thị spinner ở giữa màn hình với nền mờ.
+- `hideLoading()`: ẩn spinner.
 
-See the [contributing guide](CONTRIBUTING.md) to learn how to contribute to the repository and the development workflow.
+```js
+showLoading();
+// Thực hiện công việc...
+hideLoading();
+```
 
-## License
+### 2. Hiển thị và ẩn Lottie Loading
+
+Nếu muốn dùng animation Lottie (native), truyền tham số `LottieLoadingParams`:
+
+```js
+// showLoading với Lottie
+showLoading({
+  lottie: 'my_lottie_file',  // tên file Lottie trong native
+  title: 'Đang tải',         // (tùy chọn) tiêu đề
+  subtitle: 'Vui lòng chờ',   // (tùy chọn) phụ đề
+});
+
+// hideLoading với Lottie (chỉ cần tên file)
+hideLoading({ lottie: 'my_lottie_file' });
+```
+
+#### LottieLoadingParams
+
+- `lottie` (string, bắt buộc): tên file Lottie phía native.
+- `title` (string, tùy chọn): tiêu đề hiển thị dưới animation.
+- `subtitle` (string, tùy chọn): phụ đề hiển thị bên dưới tiêu đề.
+
+### 3. Hiển thị Toast
+
+Sử dụng `showToast` với tham số `ToastParams`:
+
+```js
+showToast({
+  message: 'Đã lưu thành công',     // nội dung thông báo
+  backgroundColor: '#4CAF50',       // màu nền
+  textColor: '#FFFFFF',             // màu chữ
+  duration: 3000,                   // thời gian hiển thị (ms), mặc định 2000
+});
+```
+
+#### ToastParams
+
+- `message` (string, bắt buộc): nội dung toast.
+- `backgroundColor` (string, bắt buộc): mã màu nền (hex hoặc tên màu).
+- `textColor` (string, bắt buộc): mã màu chữ.
+- `duration` (number, tùy chọn): thời gian hiển thị (ms), mặc định 2000.
+
+## 📋 Ví dụ đầy đủ
+
+```js
+import React from 'react';
+import { View, Button } from 'react-native';
+import { showLoading, hideLoading, showToast } from '@datacomvn/progress-and-modal';
+
+export default function App() {
+  const handlePress = () => {
+    showLoading();
+    setTimeout(() => {
+      hideLoading();
+      showToast({
+        message: 'Xong rồi!',
+        backgroundColor: '#2196F3',
+        textColor: '#FFFFFF',
+      });
+    }, 2000);
+  };
+
+  return (
+    <View style={{ flex: 1, justifyContent: 'center', alignItems: 'center' }}>
+      <Button title="Bắt đầu" onPress={handlePress} />
+    </View>
+  );
+}
+```
+
+## 🤝 Contributing
+
+Xem hướng dẫn chi tiết trong [CONTRIBUTING.md](CONTRIBUTING.md).
+
+## 📝 License
 
 MIT
 
 ---
 
 Made with [create-react-native-library](https://github.com/callstack/react-native-builder-bob)
+
+## ⚙️ Cấu hình Lottie
+
+Để sử dụng `showLoading` và `hideLoading` với Lottie animation, bạn cần thêm file JSON Lottie vào native project:
+
+### Android
+
+1. Tạo thư mục `assets/lotties` trong `android/app/src/main/` (nếu chưa có):
+   ```bash
+   mkdir -p android/app/src/main/assets/lotties
+   ```
+2. Sao chép các file `.json` Lottie vào thư mục trên.
+3. Chạy lại ứng dụng:
+   ```bash
+   npm run android
+   # hoặc
+   yarn android
+   ```
+
+### iOS
+
+1. Mở Xcode và chọn project của bạn.
+2. Chuột phải vào thư mục `Resources`, chọn `New Group` và đặt tên `lotties`.
+3. Chuột phải vào nhóm `lotties`, chọn `Add Files to "YourProject"...`.
+4. Chọn các file `.json` Lottie, bật `Copy items if needed`, nhấn `Add`.
+5. Chạy lại ứng dụng:
+   ```bash
+   npx pod-install ios
+   npm run ios
+   # hoặc
+   yarn ios
+   ```

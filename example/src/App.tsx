@@ -1,7 +1,15 @@
-import { hideLoading, showLoading } from '@datacomvn/progress-and-modal';
+import {
+  hideLoading,
+  showLoading,
+  showToast,
+} from '@datacomvn/progress-and-modal';
+// import { NavigationContainer, useNavigation } from '@react-navigation/native';
+// import { createNativeStackNavigator } from '@react-navigation/native-stack';
 import { Button, StyleSheet, View } from 'react-native';
 
 function HomeScreen() {
+  // const { navigate } = useNavigation();
+
   const _showLoading = () => {
     showLoading();
 
@@ -26,21 +34,31 @@ function HomeScreen() {
     }, 3000);
   };
 
+  const _showToast = () => {
+    showToast({
+      message: 'Hello',
+      backgroundColor: '#FF00003B',
+      textColor: '#FFFFFF',
+    });
+  };
+
   return (
     <View style={styles.container}>
       <Button title="Show Loading" onPress={_showLoading} />
       <Button title="Show Lottie" onPress={_showLottie} />
+      <Button title="Show Toast" onPress={_showToast} />
 
       {/* <Button
         title="Nav to FormSheet"
         // @ts-ignore
-        onPress={() => navigation.navigate('FormSheet')}
+        onPress={() => navigate('FormSheet')}
       /> */}
     </View>
   );
 }
 
 // function FormSheetScreen() {
+//   // const { goBack } = useNavigation();
 
 //   const _showLoading = () => {
 //     showLoading();
@@ -66,16 +84,24 @@ function HomeScreen() {
 //     }, 3000);
 //   };
 
-//   const _showConfirmModal = () => {
-//     showConfirmModal({
-//       image: 'alert_circle',
-//       title: 'Xuất vé lỗi',
-//       subtitle: 'Kiểm tra lại thông tin dưới đây',
-//       errorCode: '1234567890',
-//       errorMessage: 'Lỗi khi xuất vé',
-//       notice: 'Lưu ý: Vui lòng kiểm tra lại thông tin dưới đây',
-//       moreInfo: 'Chi tiết lỗi: Vui lòng kiểm tra lại thông tin dưới đây',
-//       cancelText: 'Đóng',
+//   // const _showConfirmModal = () => {
+//   //   showConfirmModal({
+//   //     image: 'alert_circle',
+//   //     title: 'Xuất vé lỗi',
+//   //     subtitle: 'Kiểm tra lại thông tin dưới đây',
+//   //     errorCode: '1234567890',
+//   //     errorMessage: 'Lỗi khi xuất vé',
+//   //     notice: 'Lưu ý: Vui lòng kiểm tra lại thông tin dưới đây',
+//   //     moreInfo: 'Chi tiết lỗi: Vui lòng kiểm tra lại thông tin dưới đây',
+//   //     cancelText: 'Đóng',
+//   //   });
+//   // };
+
+//   const _showToast = () => {
+//     showToast({
+//       message: 'Hello',
+//       backgroundColor: '#FF00003B',
+//       textColor: '#FFFFFF',
 //     });
 //   };
 
@@ -83,8 +109,8 @@ function HomeScreen() {
 //     <View style={styles.container}>
 //       <Button title="Show Loading" onPress={_showLoading} />
 //       <Button title="Show Lottie" onPress={_showLottie} />
-//       <Button title="Show Confirm Modal" onPress={_showConfirmModal} />
-//       <Button title="Back" onPress={() => navigation.goBack()} />
+//       <Button title="Show Toast" onPress={_showToast} />
+//       <Button title="Back" onPress={goBack} />
 //     </View>
 //   );
 // }
@@ -98,7 +124,7 @@ function HomeScreen() {
 //       <Stack.Screen
 //         name="FormSheet"
 //         component={FormSheetScreen}
-//         options={{presentation: 'formSheet', sheetAllowedDetents: [1.0]}}
+//         options={{ presentation: 'formSheet', sheetAllowedDetents: [1.0] }}
 //       />
 //     </Stack.Navigator>
 //   );

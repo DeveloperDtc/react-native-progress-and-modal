@@ -1,21 +1,24 @@
 import Foundation
 import Lottie
+import Toast_Swift
 import UIKit
 
 class ProgressAndModal: HybridProgressAndModalSpec {
 
   private static let loadingViewTag = 9999
   private static let lottieViewTag = 9998
+  private static let backgroundAlpha = 0.2
 
   public func showLoading() throws {
     DispatchQueue.main.sync {
       guard let window = self.getKeyWindow() else { return }
 
       let loadingView = UIView(frame: window.bounds)
-      loadingView.backgroundColor = UIColor.black.withAlphaComponent(0.16)
+      loadingView.backgroundColor = UIColor.black.withAlphaComponent(ProgressAndModal.backgroundAlpha)
       loadingView.tag = ProgressAndModal.loadingViewTag
 
       let activityIndicator = UIActivityIndicatorView(style: .large)
+      activityIndicator.color = UIColor.darkGray
       activityIndicator.center = loadingView.center
       activityIndicator.startAnimating()
 
@@ -49,7 +52,7 @@ class ProgressAndModal: HybridProgressAndModalSpec {
       }
 
       let lottieView = UIView(frame: window.bounds)
-      lottieView.backgroundColor = UIColor.black.withAlphaComponent(0.16)
+      lottieView.backgroundColor = UIColor.black.withAlphaComponent(ProgressAndModal.backgroundAlpha)
       lottieView.tag = ProgressAndModal.lottieViewTag
       lottieView.alpha = 0.0
 
@@ -199,6 +202,26 @@ class ProgressAndModal: HybridProgressAndModalSpec {
     }
   }
 
+  public func showToast(params: ToastParams) {
+    DispatchQueue.main.async {
+      guard let window = self.getKeyWindow() else { return }
+      let ms = Double(params.duration ?? 2000)
+      let duration: TimeInterval = ms / 1000.0
+      var style = ToastStyle()
+      style.backgroundColor = UIColor(hex: params.backgroundColor)
+      style.messageColor = UIColor(hex: params.textColor)
+      ToastManager.shared.isTapToDismissEnabled = true
+      ToastManager.shared.isQueueEnabled = true
+      window.makeToast(
+        params.message,
+        duration: duration,
+        position: .bottom,
+        style: style,
+        completion: nil
+      )
+    }
+  }
+
   private func makeLabel(
     text: String,
     fontSize: CGFloat,
@@ -284,6 +307,18 @@ extension UIColor {
   convenience init(hex: String) {
     var hexSanitized = hex.trimmingCharacters(in: .whitespacesAndNewlines)
     hexSanitized = hexSanitized.replacingOccurrences(of: "#", with: "")
+
+    // Add support for 8-digit hex (RRGGBBAA)
+    if hexSanitized.count == 8 {
+      var rgba: UInt64 = 0
+      Scanner(string: hexSanitized).scanHexInt64(&rgba)
+      let r = CGFloat((rgba & 0xFF00_0000) >> 24) / 255.0
+      let g = CGFloat((rgba & 0x00FF_0000) >> 16) / 255.0
+      let b = CGFloat((rgba & 0x0000_FF00) >> 8) / 255.0
+      let a = CGFloat(rgba & 0x0000_00FF) / 255.0
+      self.init(red: r, green: g, blue: b, alpha: a)
+      return
+    }
 
     var rgb: UInt64 = 0
     Scanner(string: hexSanitized).scanHexInt64(&rgb)
