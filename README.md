@@ -97,11 +97,15 @@ showToast({
 
 ##### Android
 
-1. Tạo thư mục `android/app/src/main/res/drawable` (nếu chưa có):
+1. Tạo các thư mục cho từng density trong `res` (nếu chưa có):
    ```bash
-   mkdir -p android/app/src/main/res/drawable
+   mkdir -p android/app/src/main/res/drawable-mdpi \
+            android/app/src/main/res/drawable-hdpi \
+            android/app/src/main/res/drawable-xhdpi \
+            android/app/src/main/res/drawable-xxhdpi \
+            android/app/src/main/res/drawable-xxxhdpi
    ```
-2. Sao chép các file ảnh (`.png`, `.jpg`, ...) vào thư mục trên.
+2. Sao chép các file ảnh (`.png`, `.jpg`, ...) với cùng tên vào từng thư mục tương ứng (ví dụ: `ic_my_icon.png`).
 3. Chạy lại ứng dụng:
    ```bash
    npm run android
