@@ -22,6 +22,22 @@ export type ToastParams = {
    */
   textColor: string;
   /**
+   * kích thước chữ của toast
+   */
+  fontSize?: number;
+  /**
+   * truyền tên của file ảnh
+   *
+   * này là file ở phía native, muốn thêm 1 ảnh thì phải thêm ở native. Đọc README
+   *
+   * nếu không truyền thì không hiển thị ảnh
+   */
+  image?: string;
+  /**
+   * kích thước của ảnh, mặc định là 24 px
+   */
+  imageSize?: number;
+  /**
    * thời gian hiển thị toast (ms), mặc định là 2000
    */
   duration?: number;

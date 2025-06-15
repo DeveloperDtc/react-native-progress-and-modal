@@ -210,12 +210,24 @@ class ProgressAndModal: HybridProgressAndModalSpec {
       var style = ToastStyle()
       style.backgroundColor = UIColor(hex: params.backgroundColor)
       style.messageColor = UIColor(hex: params.textColor)
+      if let fontSize = params.fontSize {
+        style.messageFont = .systemFont(ofSize: CGFloat(fontSize))
+      }
+      var imageToShow: UIImage? = nil
+      if let imageName = params.image, let img = UIImage(named: imageName) {
+        imageToShow = img
+        if let imageSize = params.imageSize {
+          style.imageSize = CGSize(width: CGFloat(imageSize), height: CGFloat(imageSize))
+        }
+      }
       ToastManager.shared.isTapToDismissEnabled = true
       ToastManager.shared.isQueueEnabled = true
       window.makeToast(
         params.message,
         duration: duration,
         position: .bottom,
+        title: nil,
+        image: imageToShow,
         style: style,
         completion: nil
       )

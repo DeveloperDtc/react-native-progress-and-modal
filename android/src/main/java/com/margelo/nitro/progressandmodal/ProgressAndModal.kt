@@ -16,7 +16,9 @@ import com.airbnb.lottie.LottieDrawable
 import com.facebook.proguard.annotations.DoNotStrip
 import com.margelo.nitro.NitroModules
 import android.util.TypedValue
-import android.widget.Toast
+import androidx.core.content.ContextCompat
+import com.google.android.material.snackbar.Snackbar
+import android.view.View
 
 @DoNotStrip
 class ProgressAndModal : HybridProgressAndModalSpec() {
@@ -248,12 +250,39 @@ class ProgressAndModal : HybridProgressAndModalSpec() {
   override fun showToast(params: ToastParams) {
     val activity = getActivity() ?: return
     activity.runOnUiThread {
-      val ms = params.duration?.toLong() ?: 2000L
-      val toastDuration = if (ms <= 2000L) Toast.LENGTH_SHORT else Toast.LENGTH_LONG
-      val toast = Toast.makeText(activity, params.message, toastDuration)
-      toast.view?.setBackgroundColor(params.backgroundColor.toColorInt())
-      toast.view?.findViewById<TextView>(android.R.id.message)?.setTextColor(params.textColor.toColorInt())
-      toast.show()
+      val rootView = activity.findViewById<View>(android.R.id.content)
+      val message = params.message
+      val durationMs = params.duration?.toInt() ?: 2000
+      val length = if (durationMs <= 2000) Snackbar.LENGTH_SHORT else Snackbar.LENGTH_LONG
+
+      val snackbar = Snackbar.make(rootView, message, length)
+      val snackView = snackbar.view
+      snackView.setBackgroundColor(params.backgroundColor.toColorInt())
+      val textView = snackView.findViewById<TextView>(com.google.android.material.R.id.snackbar_text)
+      textView.setTextColor(params.textColor.toColorInt())
+      // Apply custom font size if provided (dp from JS, convert to px)
+      params.fontSize?.let { sizeDp ->
+        textView.setTextSize(TypedValue.COMPLEX_UNIT_DIP, sizeDp.toFloat())
+      }
+
+      params.image?.let { name ->
+        val resId = activity.resources.getIdentifier(name, "drawable", activity.packageName)
+        if (resId != 0) {
+          ContextCompat.getDrawable(activity, resId)?.mutate()?.let { icon ->
+            // Convert imageSize from dp (as measured in Figma) to actual pixels, default 24dp
+            val dpSize = params.imageSize?.toFloat() ?: 24f
+            val pxSize = pxToDp(activity, dpSize).toInt()
+            icon.setBounds(0, 0, pxSize, pxSize)
+            // Apply as compound drawable
+            textView.setCompoundDrawables(icon, null, null, null)
+            textView.compoundDrawablePadding = pxToDp(activity, 8f).toInt()
+            // Center icon and text vertically on same row
+            textView.gravity = Gravity.CENTER_VERTICAL
+          }
+        }
+      }
+
+      snackbar.show()
     }
   }
 }

@@ -71,10 +71,13 @@ Sử dụng `showToast` với tham số `ToastParams`:
 
 ```js
 showToast({
-  message: 'Đã lưu thành công',     // nội dung thông báo
-  backgroundColor: '#4CAF50',       // màu nền
-  textColor: '#FFFFFF',             // màu chữ
-  duration: 3000,                   // thời gian hiển thị (ms), mặc định 2000
+  message: 'Đã lưu thành công',      // nội dung toast
+  backgroundColor: '#4CAF50',        // màu nền
+  textColor: '#FFFFFF',              // màu chữ
+  fontSize: 16,                      // kích thước chữ (dp), tùy chọn
+  image: 'my_image_name',            // tên file ảnh trong native (png, jpg), tùy chọn
+  imageSize: 32,                     // kích thước ảnh (dp), mặc định 24
+  duration: 3000,                    // thời gian hiển thị (ms), mặc định 2000
 });
 ```
 
@@ -83,7 +86,42 @@ showToast({
 - `message` (string, bắt buộc): nội dung toast.
 - `backgroundColor` (string, bắt buộc): mã màu nền (hex hoặc tên màu).
 - `textColor` (string, bắt buộc): mã màu chữ.
+- `fontSize` (number, tùy chọn): kích thước chữ (dp), mặc định theo style.
+- `image` (string, tùy chọn): tên file ảnh trong native (png, jpg). Nếu không truyền, không hiển thị ảnh.
+- `imageSize` (number, tùy chọn): kích thước ảnh (dp), mặc định 24.
 - `duration` (number, tùy chọn): thời gian hiển thị (ms), mặc định 2000.
+
+#### Cấu hình ảnh cho Toast
+
+Để sử dụng tham số `image`, bạn cần thêm file ảnh vào native project:
+
+##### Android
+
+1. Tạo thư mục `android/app/src/main/res/drawable` (nếu chưa có):
+   ```bash
+   mkdir -p android/app/src/main/res/drawable
+   ```
+2. Sao chép các file ảnh (`.png`, `.jpg`, ...) vào thư mục trên.
+3. Chạy lại ứng dụng:
+   ```bash
+   npm run android
+   # hoặc
+   yarn android
+   ```
+
+##### iOS
+
+1. Mở Xcode và chọn project của bạn.
+2. Mở `Assets.xcassets`, chuột phải chọn `New Image Set`.
+3. Đặt tên Image Set trùng với giá trị `image` (không cần extension).
+4. Kéo thả các file ảnh (`.png`, `.jpg`) vào Image Set.
+5. Chạy lại ứng dụng:
+   ```bash
+   npx pod-install ios
+   npm run ios
+   # hoặc
+   yarn ios
+   ```
 
 ## 📋 Ví dụ đầy đủ
 
