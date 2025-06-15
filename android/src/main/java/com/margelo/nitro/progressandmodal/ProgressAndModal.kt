@@ -25,6 +25,10 @@ class ProgressAndModal : HybridProgressAndModalSpec() {
   private val loadingViewTag = 9999
   private val lottieViewTag = 9998
 
+  companion object {
+    private var loadingCount: Int = 0
+  }
+
   private fun getActivity(): Activity? {
     val context = NitroModules.applicationContext ?: return null
     return context.currentActivity
@@ -62,44 +66,65 @@ class ProgressAndModal : HybridProgressAndModalSpec() {
   override fun showLoading() {
     val activity = getActivity() ?: return
     activity.runOnUiThread {
-      val rootView = activity.window.decorView as ViewGroup
+      loadingCount++
+      if (loadingCount == 1) {
+        val rootView = activity.window.decorView as ViewGroup
 
-      // Remove existing loading view if present
-      rootView.findViewWithTag<FrameLayout>(loadingViewTag)?.let {
-        rootView.removeView(it)
-      }
-
-      val loadingView = FrameLayout(activity).apply {
-        tag = loadingViewTag
-        setBackgroundColor("#29000000".toColorInt())
-        isClickable = true
-        isFocusable = true
-        layoutParams = FrameLayout.LayoutParams(
-          ViewGroup.LayoutParams.MATCH_PARENT,
-          ViewGroup.LayoutParams.MATCH_PARENT
-        ).apply {
-          gravity = Gravity.CENTER  // Canh giữa loadingView
+        // Remove existing loading view if present
+        rootView.findViewWithTag<FrameLayout>(loadingViewTag)?.let {
+          rootView.removeView(it)
         }
-      }
 
-      val progressBar = ProgressBar(activity).apply {
-        layoutParams = FrameLayout.LayoutParams(
-          ViewGroup.LayoutParams.WRAP_CONTENT,
-          ViewGroup.LayoutParams.WRAP_CONTENT
-        ).apply {
-          gravity = Gravity.CENTER
+        val loadingView = FrameLayout(activity).apply {
+          tag = loadingViewTag
+          setBackgroundColor("#29000000".toColorInt())
+          isClickable = true
+          isFocusable = true
+          layoutParams = FrameLayout.LayoutParams(
+            ViewGroup.LayoutParams.MATCH_PARENT,
+            ViewGroup.LayoutParams.MATCH_PARENT
+          ).apply {
+            gravity = Gravity.CENTER  // Canh giữa loadingView
+          }
         }
-      }
 
-      loadingView.addView(progressBar)
-      rootView.addView(loadingView)
-      showViewWithAnimation(loadingView)
+        val progressBar = ProgressBar(activity).apply {
+          layoutParams = FrameLayout.LayoutParams(
+            ViewGroup.LayoutParams.WRAP_CONTENT,
+            ViewGroup.LayoutParams.WRAP_CONTENT
+          ).apply {
+            gravity = Gravity.CENTER
+          }
+        }
+
+        loadingView.addView(progressBar)
+        rootView.addView(loadingView)
+        showViewWithAnimation(loadingView)
+      }
     }
   }
 
   override fun hideLoading() {
     val activity = getActivity() ?: return
     activity.runOnUiThread {
+      if (loadingCount > 0) {
+        loadingCount--
+        if (loadingCount == 0) {
+          val rootView = activity.window.decorView as ViewGroup
+          rootView.findViewWithTag<FrameLayout>(loadingViewTag)?.let { loadingView ->
+            hideViewWithAnimation(loadingView) {
+              rootView.removeView(loadingView)
+            }
+          }
+        }
+      }
+    }
+  }
+
+  override fun forceHideLoading() {
+    val activity = getActivity() ?: return
+    activity.runOnUiThread {
+      loadingCount = 0
       val rootView = activity.window.decorView as ViewGroup
       rootView.findViewWithTag<FrameLayout>(loadingViewTag)?.let { loadingView ->
         hideViewWithAnimation(loadingView) {

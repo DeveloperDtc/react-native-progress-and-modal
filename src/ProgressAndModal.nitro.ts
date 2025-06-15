@@ -54,6 +54,10 @@ export interface ProgressAndModal
    */
   hideLoading(): void;
   /**
+   * ẩn cái xoay ở giữa màn hình, dù có có loading nào đang hiển thị hay không
+   */
+  forceHideLoading(): void;
+  /**
    * hiện 1 cái lottie
    */
   showLottie(params: LottieLoadingParams): void;

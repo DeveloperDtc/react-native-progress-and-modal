@@ -8,10 +8,15 @@ class ProgressAndModal: HybridProgressAndModalSpec {
   private static let loadingViewTag = 9999
   private static let lottieViewTag = 9998
   private static let backgroundAlpha = 0.2
+  private static var loadingCount: Int = 0
 
   public func showLoading() throws {
     DispatchQueue.main.sync {
       guard let window = self.getKeyWindow() else { return }
+      ProgressAndModal.loadingCount += 1
+      if ProgressAndModal.loadingCount > 1 {
+        return
+      }
 
       let loadingView = UIView(frame: window.bounds)
       loadingView.backgroundColor = UIColor.black.withAlphaComponent(ProgressAndModal.backgroundAlpha)
@@ -31,11 +36,24 @@ class ProgressAndModal: HybridProgressAndModalSpec {
 
   public func hideLoading() throws {
     DispatchQueue.main.async {
+      guard ProgressAndModal.loadingCount > 0 else { return }
+      ProgressAndModal.loadingCount -= 1
       guard let window = self.getKeyWindow() else { return }
+      if ProgressAndModal.loadingCount == 0 {
+        if let loadingView = window.viewWithTag(ProgressAndModal.loadingViewTag) {
+          loadingView.fadeOutAndRemove()
+        }
+      }
+    }
+  }
 
+  public func forceHideLoading() throws {
+    DispatchQueue.main.async {
+      guard let window = self.getKeyWindow() else { return }
       if let loadingView = window.viewWithTag(ProgressAndModal.loadingViewTag) {
         loadingView.fadeOutAndRemove()
       }
+      ProgressAndModal.loadingCount = 0
     }
   }
 

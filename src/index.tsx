@@ -26,6 +26,10 @@ export const hideLoading = (params?: LottieLoadingParams) => {
   }
 };
 
+export const forceHideLoading = () => {
+  ProgressAndModal.forceHideLoading();
+};
+
 export const showToast = (params: ToastParams) => {
   ProgressAndModal.showToast(params);
 };
