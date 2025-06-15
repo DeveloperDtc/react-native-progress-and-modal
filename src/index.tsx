@@ -8,7 +8,7 @@ import type {
 const ProgressAndModal =
   NitroModules.createHybridObject<ProgressAndModalType>('ProgressAndModal');
 
-export type { LottieLoadingParams };
+export type { LottieLoadingParams, ToastParams };
 
 export const showLoading = (params?: LottieLoadingParams) => {
   if (params) {
