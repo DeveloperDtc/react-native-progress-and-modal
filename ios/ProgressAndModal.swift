@@ -9,28 +9,29 @@ class ProgressAndModal: HybridProgressAndModalSpec {
   private static let lottieViewTag = 9998
   private static let backgroundAlpha = 0.2
   private static var loadingCount: Int = 0
+  private static var loadingView: UIView?      // duy nhất một loading view instance
 
   public func showLoading() throws {
-    DispatchQueue.main.sync {
-      guard let window = self.getKeyWindow() else { return }
+    DispatchQueue.main.async {
+      // tăng counter, chỉ show lần đầu (count == 1)
       ProgressAndModal.loadingCount += 1
-      if ProgressAndModal.loadingCount > 1 {
-        return
-      }
+      guard ProgressAndModal.loadingCount == 1,
+            let window = self.getKeyWindow() else { return }
 
-      let loadingView = UIView(frame: window.bounds)
-      loadingView.backgroundColor = UIColor.black.withAlphaComponent(ProgressAndModal.backgroundAlpha)
-      loadingView.tag = ProgressAndModal.loadingViewTag
+      let view = UIView(frame: window.bounds)
+      view.backgroundColor = UIColor.black.withAlphaComponent(ProgressAndModal.backgroundAlpha)
+      view.alpha = 0.0
 
-      let activityIndicator = UIActivityIndicatorView(style: .large)
-      activityIndicator.color = UIColor.darkGray
-      activityIndicator.center = loadingView.center
-      activityIndicator.startAnimating()
+      let indicator = UIActivityIndicatorView(style: .large)
+      indicator.color = .darkGray
+      indicator.center = view.center
+      indicator.startAnimating()
+      view.addSubview(indicator)
 
-      loadingView.addSubview(activityIndicator)
-      loadingView.alpha = 0.0
-      loadingView.fadeIn()
-      window.addSubview(loadingView)
+      // giữ reference và show
+      ProgressAndModal.loadingView = view
+      window.addSubview(view)
+      view.fadeIn()
     }
   }
 
@@ -38,20 +39,22 @@ class ProgressAndModal: HybridProgressAndModalSpec {
     DispatchQueue.main.async {
       guard ProgressAndModal.loadingCount > 0 else { return }
       ProgressAndModal.loadingCount -= 1
-      guard let window = self.getKeyWindow() else { return }
-      if ProgressAndModal.loadingCount == 0 {
-        if let loadingView = window.viewWithTag(ProgressAndModal.loadingViewTag) {
-          loadingView.fadeOutAndRemove()
-        }
-      }
+
+      // chỉ hide khi count về 0
+      guard ProgressAndModal.loadingCount == 0,
+            let view = ProgressAndModal.loadingView else { return }
+
+      // fade out và clear reference ngay sau đó
+      view.fadeOutAndRemove()
+      ProgressAndModal.loadingView = nil
     }
   }
 
   public func forceHideLoading() throws {
     DispatchQueue.main.async {
-      guard let window = self.getKeyWindow() else { return }
-      if let loadingView = window.viewWithTag(ProgressAndModal.loadingViewTag) {
-        loadingView.fadeOutAndRemove()
+      if let view = ProgressAndModal.loadingView {
+        view.fadeOutAndRemove()
+        ProgressAndModal.loadingView = nil
       }
       ProgressAndModal.loadingCount = 0
     }
