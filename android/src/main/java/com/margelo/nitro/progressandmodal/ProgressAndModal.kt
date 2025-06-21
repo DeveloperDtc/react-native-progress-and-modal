@@ -19,6 +19,7 @@ import android.util.TypedValue
 import androidx.core.content.ContextCompat
 import com.google.android.material.snackbar.Snackbar
 import android.view.View
+import android.content.res.ColorStateList
 
 @DoNotStrip
 class ProgressAndModal : HybridProgressAndModalSpec() {
@@ -27,6 +28,8 @@ class ProgressAndModal : HybridProgressAndModalSpec() {
 
   companion object {
     private var loadingCount: Int = 0
+    private var backgroundColor: String = "#29000000"
+    private var indicatorColor: String = "#666666"
   }
 
   private fun getActivity(): Activity? {
@@ -63,6 +66,17 @@ class ProgressAndModal : HybridProgressAndModalSpec() {
     )
   }
 
+  override fun configure(params: ConfigParams) {
+    params.backgroundAlpha?.let { alpha ->
+      val alphaValue = (alpha * 255).toInt()
+      backgroundColor = "#${String.format("%02X", alphaValue)}000000"
+    }
+
+    params.indicatorColor?.let { color ->
+      indicatorColor = color
+    }
+  }
+
   override fun showLoading() {
     val activity = getActivity() ?: return
     activity.runOnUiThread {
@@ -77,7 +91,7 @@ class ProgressAndModal : HybridProgressAndModalSpec() {
 
         val loadingView = FrameLayout(activity).apply {
           tag = loadingViewTag
-          setBackgroundColor("#29000000".toColorInt())
+          setBackgroundColor(backgroundColor.toColorInt())
           isClickable = true
           isFocusable = true
           layoutParams = FrameLayout.LayoutParams(
@@ -95,6 +109,7 @@ class ProgressAndModal : HybridProgressAndModalSpec() {
           ).apply {
             gravity = Gravity.CENTER
           }
+          indeterminateTintList = ColorStateList.valueOf(indicatorColor.toColorInt())
         }
 
         loadingView.addView(progressBar)
@@ -146,7 +161,7 @@ class ProgressAndModal : HybridProgressAndModalSpec() {
 
       val lottieView = FrameLayout(activity).apply {
         tag = lottieViewTag
-        setBackgroundColor("#52000000".toColorInt())
+        setBackgroundColor(backgroundColor.toColorInt())
         isClickable = true
         isFocusable = true
         layoutParams = FrameLayout.LayoutParams(

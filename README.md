@@ -26,11 +26,30 @@ cd ios && pod install
 
 ```js
 import {
+  configure,
   showLoading,
   hideLoading,
   showToast,
 } from '@datacomvn/progress-and-modal';
 ```
+
+### 0. Cấu hình (Tùy chọn)
+
+Sử dụng `configure` để tùy chỉnh giao diện loading:
+
+```js
+configure({
+  backgroundAlpha: 0.3,        // độ trong suốt của background (0.0 - 1.0), mặc định 0.16
+  indicatorColor: '#FF5722',   // màu của loading indicator, mặc định '#666666'
+});
+```
+
+#### ConfigParams
+
+- `backgroundAlpha` (number, tùy chọn): độ trong suốt của background overlay (0.0 - 1.0), mặc định 0.16
+- `indicatorColor` (string, tùy chọn): mã màu hex cho loading indicator, mặc định '#666666'
+
+> **Lưu ý**: Cấu hình này sẽ áp dụng cho tất cả các loading view được hiển thị sau khi gọi `configure()`.
 
 ### 1. Hiển thị Loading mặc định
 
@@ -132,9 +151,22 @@ showToast({
 ```js
 import React from 'react';
 import { View, Button } from 'react-native';
-import { showLoading, hideLoading, showToast } from '@datacomvn/progress-and-modal';
+import { 
+  configure, 
+  showLoading, 
+  hideLoading, 
+  showToast 
+} from '@datacomvn/progress-and-modal';
 
 export default function App() {
+  // Cấu hình tùy chỉnh (tùy chọn)
+  React.useEffect(() => {
+    configure({
+      backgroundAlpha: 0.3,
+      indicatorColor: '#FF5722',
+    });
+  }, []);
+
   const handlePress = () => {
     showLoading();
     setTimeout(() => {

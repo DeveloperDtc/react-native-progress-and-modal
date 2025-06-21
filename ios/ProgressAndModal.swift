@@ -7,23 +7,41 @@ class ProgressAndModal: HybridProgressAndModalSpec {
 
   private static let loadingViewTag = 9999
   private static let lottieViewTag = 9998
-  private static let backgroundAlpha = 0.2
-  private static var loadingCount: Int = 0
-  private static var loadingView: UIView?      // duy nhất một loading view instance
 
+  private static var loadingCount: Int = 0
+  private static var loadingView: UIView?
+
+  private var indicatorColor = UIColor.darkGray
+  private var backgroundAlpha = 0.2
+
+  public func configure(params: ConfigParams) throws {
+    if let alpha = params.backgroundAlpha {
+      self.backgroundAlpha = alpha
+    }
+
+    if let hexColor = params.indicatorColor {
+      self.indicatorColor = UIColor(hex: hexColor)
+    }
+
+  }
+
+  // duy nhất một loading view instance
   public func showLoading() throws {
     DispatchQueue.main.async {
       // tăng counter, chỉ show lần đầu (count == 1)
       ProgressAndModal.loadingCount += 1
       guard ProgressAndModal.loadingCount == 1,
-            let window = self.getKeyWindow() else { return }
+        let window = self.getKeyWindow()
+      else { return }
 
       let view = UIView(frame: window.bounds)
-      view.backgroundColor = UIColor.black.withAlphaComponent(ProgressAndModal.backgroundAlpha)
+      view.backgroundColor = UIColor.black.withAlphaComponent(
+        self.backgroundAlpha
+      )
       view.alpha = 0.0
 
       let indicator = UIActivityIndicatorView(style: .large)
-      indicator.color = .darkGray
+      indicator.color = self.indicatorColor
       indicator.center = view.center
       indicator.startAnimating()
       view.addSubview(indicator)
@@ -42,7 +60,8 @@ class ProgressAndModal: HybridProgressAndModalSpec {
 
       // chỉ hide khi count về 0
       guard ProgressAndModal.loadingCount == 0,
-            let view = ProgressAndModal.loadingView else { return }
+        let view = ProgressAndModal.loadingView
+      else { return }
 
       // fade out và clear reference ngay sau đó
       view.fadeOutAndRemove()
@@ -73,7 +92,9 @@ class ProgressAndModal: HybridProgressAndModalSpec {
       }
 
       let lottieView = UIView(frame: window.bounds)
-      lottieView.backgroundColor = UIColor.black.withAlphaComponent(ProgressAndModal.backgroundAlpha)
+      lottieView.backgroundColor = UIColor.black.withAlphaComponent(
+        self.backgroundAlpha
+      )
       lottieView.tag = ProgressAndModal.lottieViewTag
       lottieView.alpha = 0.0
 
@@ -238,7 +259,10 @@ class ProgressAndModal: HybridProgressAndModalSpec {
       if let imageName = params.image, let img = UIImage(named: imageName) {
         imageToShow = img
         if let imageSize = params.imageSize {
-          style.imageSize = CGSize(width: CGFloat(imageSize), height: CGFloat(imageSize))
+          style.imageSize = CGSize(
+            width: CGFloat(imageSize),
+            height: CGFloat(imageSize)
+          )
         }
       }
       ToastManager.shared.isTapToDismissEnabled = true

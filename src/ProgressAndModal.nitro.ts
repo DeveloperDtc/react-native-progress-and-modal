@@ -43,8 +43,23 @@ export type ToastParams = {
   duration?: number;
 };
 
+export type ConfigParams = {
+  /**
+   * màu của indicator
+   *
+   * chỉ truyền dạng hex, ví dụ: #000000
+   */
+  indicatorColor?: string;
+
+  /**
+   * alpha của background nằm trong khoảng 0.0 - 1.0
+   */
+  backgroundAlpha?: number;
+};
+
 export interface ProgressAndModal
   extends HybridObject<{ ios: 'swift'; android: 'kotlin' }> {
+  configure(params: ConfigParams): void;
   /**
    * hiện 1 cái xoay ở giữa màn hình, nền trong suốt, hơi mờ
    */

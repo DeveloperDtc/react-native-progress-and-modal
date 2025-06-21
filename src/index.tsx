@@ -1,5 +1,6 @@
 import { NitroModules } from 'react-native-nitro-modules';
 import type {
+  ConfigParams,
   LottieLoadingParams,
   ProgressAndModal as ProgressAndModalType,
   ToastParams,
@@ -8,7 +9,7 @@ import type {
 const ProgressAndModal =
   NitroModules.createHybridObject<ProgressAndModalType>('ProgressAndModal');
 
-export type { LottieLoadingParams, ToastParams };
+export type { ConfigParams, LottieLoadingParams, ToastParams };
 
 export const showLoading = (params?: LottieLoadingParams) => {
   if (params) {
@@ -32,4 +33,8 @@ export const forceHideLoading = () => {
 
 export const showToast = (params: ToastParams) => {
   ProgressAndModal.showToast(params);
+};
+
+export const configure = (params: ConfigParams) => {
+  ProgressAndModal.configure(params);
 };
