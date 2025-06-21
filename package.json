@@ -1,6 +1,6 @@
 {
   "name": "@datacomvn/progress-and-modal",
-  "version": "0.1.10",
+  "version": "0.1.11",
   "description": "Progress dialog and modal confirm of B2C App of Datacom Vietnam",
   "source": "./src/index.tsx",
   "main": "./lib/module/index.js",
