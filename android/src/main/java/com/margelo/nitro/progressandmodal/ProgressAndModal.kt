@@ -66,7 +66,7 @@ class ProgressAndModal : HybridProgressAndModalSpec() {
     )
   }
 
-  override fun configure(params: ConfigParams) {
+  override fun configure(params: PAM_ConfigParams) {
     params.backgroundAlpha?.let { alpha ->
       val alphaValue = (alpha * 255).toInt()
       backgroundColor = "#${String.format("%02X", alphaValue)}000000"
@@ -149,7 +149,7 @@ class ProgressAndModal : HybridProgressAndModalSpec() {
     }
   }
 
-  override fun showLottie(params: LottieLoadingParams) {
+  override fun showLottie(params: PAM_LottieLoadingParams) {
     val activity = getActivity() ?: return
     activity.runOnUiThread {
       val rootView = activity.window.decorView as ViewGroup
@@ -246,7 +246,7 @@ class ProgressAndModal : HybridProgressAndModalSpec() {
     }
   }
 
-  override fun hideLottie(params: LottieLoadingParams) {
+  override fun hideLottie(params: PAM_LottieLoadingParams) {
     val activity = getActivity() ?: return
     activity.runOnUiThread {
       val rootView = activity.window.decorView as ViewGroup
@@ -287,7 +287,7 @@ class ProgressAndModal : HybridProgressAndModalSpec() {
     }
   }
 
-  override fun showToast(params: ToastParams) {
+  override fun showToast(params: PAM_ToastParams) {
     val activity = getActivity() ?: return
     activity.runOnUiThread {
       val rootView = activity.findViewById<View>(android.R.id.content)

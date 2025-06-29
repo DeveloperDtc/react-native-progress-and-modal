@@ -1,17 +1,17 @@
 import { NitroModules } from 'react-native-nitro-modules';
 import type {
-  ConfigParams,
-  LottieLoadingParams,
+  PAM_ConfigParams,
+  PAM_LottieLoadingParams,
   ProgressAndModal as ProgressAndModalType,
-  ToastParams,
+  PAM_ToastParams,
 } from './ProgressAndModal.nitro';
 
 const ProgressAndModal =
   NitroModules.createHybridObject<ProgressAndModalType>('ProgressAndModal');
 
-export type { ConfigParams, LottieLoadingParams, ToastParams };
+export type { PAM_ConfigParams, PAM_LottieLoadingParams, PAM_ToastParams };
 
-export const showLoading = (params?: LottieLoadingParams) => {
+export const showLoading = (params?: PAM_LottieLoadingParams) => {
   if (params) {
     ProgressAndModal.showLottie(params);
   } else {
@@ -19,7 +19,7 @@ export const showLoading = (params?: LottieLoadingParams) => {
   }
 };
 
-export const hideLoading = (params?: LottieLoadingParams) => {
+export const hideLoading = (params?: PAM_LottieLoadingParams) => {
   if (params) {
     ProgressAndModal.hideLottie(params);
   } else {
@@ -31,10 +31,10 @@ export const forceHideLoading = () => {
   ProgressAndModal.forceHideLoading();
 };
 
-export const showToast = (params: ToastParams) => {
+export const showToast = (params: PAM_ToastParams) => {
   ProgressAndModal.showToast(params);
 };
 
-export const configure = (params: ConfigParams) => {
+export const configure = (params: PAM_ConfigParams) => {
   ProgressAndModal.configure(params);
 };

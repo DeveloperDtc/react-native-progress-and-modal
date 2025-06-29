@@ -1,6 +1,6 @@
 import type { HybridObject } from 'react-native-nitro-modules';
 
-export type LottieLoadingParams = {
+export type PAM_LottieLoadingParams = {
   /**
    * truyền tên của file lottie
    *
@@ -11,7 +11,7 @@ export type LottieLoadingParams = {
   subtitle?: string;
 };
 
-export type ToastParams = {
+export type PAM_ToastParams = {
   message: string;
   /**
    * màu nền của toast
@@ -43,7 +43,7 @@ export type ToastParams = {
   duration?: number;
 };
 
-export type ConfigParams = {
+export type PAM_ConfigParams = {
   /**
    * màu của indicator
    *
@@ -59,7 +59,7 @@ export type ConfigParams = {
 
 export interface ProgressAndModal
   extends HybridObject<{ ios: 'swift'; android: 'kotlin' }> {
-  configure(params: ConfigParams): void;
+  configure(params: PAM_ConfigParams): void;
   /**
    * hiện 1 cái xoay ở giữa màn hình, nền trong suốt, hơi mờ
    */
@@ -75,11 +75,11 @@ export interface ProgressAndModal
   /**
    * hiện 1 cái lottie
    */
-  showLottie(params: LottieLoadingParams): void;
+  showLottie(params: PAM_LottieLoadingParams): void;
   /**
    * ẩn cái lottie
    */
-  hideLottie(params: LottieLoadingParams): void;
+  hideLottie(params: PAM_LottieLoadingParams): void;
 
-  showToast(params: ToastParams): void;
+  showToast(params: PAM_ToastParams): void;
 }

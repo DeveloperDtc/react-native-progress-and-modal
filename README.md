@@ -27,6 +27,7 @@
 - 🎛️ **Easy Configuration** - Cấu hình đơn giản, sử dụng linh hoạt
 - 🔥 **TypeScript Support** - Type definitions đầy đủ
 - 🎪 **Multiple Loading States** - Spinner mặc định và Lottie loading
+- 🛑 **Force Hide Control** - Khả năng ẩn tất cả loading trong trường hợp khẩn cấp
 
 ## 📦 Cài đặt
 
@@ -62,7 +63,15 @@ import {
   configure,
   showLoading,
   hideLoading,
+  forceHideLoading,
   showToast,
+} from '@datacomvn/progress-and-modal';
+
+// Import types (nếu cần)
+import type {
+  PAM_ConfigParams,
+  PAM_LottieLoadingParams,
+  PAM_ToastParams,
 } from '@datacomvn/progress-and-modal';
 
 // Cấu hình toàn cục (tùy chọn)
@@ -155,6 +164,35 @@ const showErrorToast = () => {
 };
 ```
 
+### 🛑 Force Hide Loading
+
+```typescript
+const handleForceStop = () => {
+  // Trong trường hợp khẩn cấp, ẩn tất cả loading hiện tại
+  forceHideLoading();
+  
+  showToast({
+    message: 'Đã dừng tất cả loading',
+    backgroundColor: '#FF9800',
+    textColor: '#FFFFFF',
+  });
+};
+
+// Sử dụng khi cần reset trạng thái loading
+const handleReset = async () => {
+  forceHideLoading(); // Đảm bảo không có loading nào đang hiển thị
+  
+  // Bắt đầu loading mới
+  showLoading({ 
+    lottie: 'reset_animation',
+    title: 'Đang reset...' 
+  });
+  
+  await resetApplication();
+  hideLoading({ lottie: 'reset_animation' });
+};
+```
+
 ### 🎛️ Custom Configuration
 
 ```typescript
@@ -173,23 +211,23 @@ configure({
 
 ## 📖 API Reference
 
-### `configure(params: ConfigParams)`
+### `configure(params: PAM_ConfigParams)`
 
 Cấu hình toàn cục cho loading indicators.
 
 ```typescript
-interface ConfigParams {
+interface PAM_ConfigParams {
   backgroundAlpha?: number; // 0.0 - 1.0, mặc định: 0.16
   indicatorColor?: string;  // Hex color, mặc định: '#666666'
 }
 ```
 
-### `showLoading(params?: LottieLoadingParams)`
+### `showLoading(params?: PAM_LottieLoadingParams)`
 
 Hiển thị loading indicator.
 
 ```typescript
-interface LottieLoadingParams {
+interface PAM_LottieLoadingParams {
   lottie: string;      // Tên file Lottie (bắt buộc nếu dùng Lottie)
   title?: string;      // Tiêu đề hiển thị
   subtitle?: string;   // Phụ đề hiển thị
@@ -200,7 +238,7 @@ showLoading(); // Loading mặc định
 showLoading({ lottie: 'my_animation', title: 'Loading...' }); // Lottie loading
 ```
 
-### `hideLoading(params?: { lottie?: string })`
+### `hideLoading(params?: PAM_LottieLoadingParams)`
 
 Ẩn loading indicator.
 
@@ -209,12 +247,20 @@ hideLoading(); // Ẩn loading mặc định
 hideLoading({ lottie: 'my_animation' }); // Ẩn Lottie loading
 ```
 
-### `showToast(params: ToastParams)`
+### `forceHideLoading()`
+
+Ẩn tất cả loading indicators hiện tại (bao gồm cả loading mặc định và Lottie).
+
+```typescript
+forceHideLoading(); // Ẩn tất cả loading đang hiển thị
+```
+
+### `showToast(params: PAM_ToastParams)`
 
 Hiển thị toast notification.
 
 ```typescript
-interface ToastParams {
+interface PAM_ToastParams {
   message: string;           // Nội dung toast (bắt buộc)
   backgroundColor: string;   // Màu nền (bắt buộc)
   textColor: string;        // Màu chữ (bắt buộc)

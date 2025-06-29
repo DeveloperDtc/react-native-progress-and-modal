@@ -14,7 +14,7 @@ class ProgressAndModal: HybridProgressAndModalSpec {
   private var indicatorColor = UIColor.darkGray
   private var backgroundAlpha = 0.2
 
-  public func configure(params: ConfigParams) throws {
+  public func configure(params: PAM_ConfigParams) throws {
     if let alpha = params.backgroundAlpha {
       self.backgroundAlpha = alpha
     }
@@ -79,7 +79,7 @@ class ProgressAndModal: HybridProgressAndModalSpec {
     }
   }
 
-  public func showLottie(params: LottieLoadingParams) throws {
+  public func showLottie(params: PAM_LottieLoadingParams) throws {
     DispatchQueue.main.async {
       guard let window = self.getKeyWindow() else {
         print("No active window found")
@@ -196,7 +196,7 @@ class ProgressAndModal: HybridProgressAndModalSpec {
     }
   }
 
-  public func hideLottie(params: LottieLoadingParams) throws {
+  public func hideLottie(params: PAM_LottieLoadingParams) throws {
     DispatchQueue.main.async {
       guard let window = self.getKeyWindow() else { return }
       guard let loadingView = window.viewWithTag(ProgressAndModal.lottieViewTag)
@@ -244,7 +244,7 @@ class ProgressAndModal: HybridProgressAndModalSpec {
     }
   }
 
-  public func showToast(params: ToastParams) {
+  public func showToast(params: PAM_ToastParams) {
     DispatchQueue.main.async {
       guard let window = self.getKeyWindow() else { return }
       let ms = Double(params.duration ?? 2000)
