@@ -1,17 +1,17 @@
-# @datacomvn/react-native-progress-and-modal
+# @datacomvn/progress-and-modal
 
 <div align="center">
 
-![npm version](https://img.shields.io/npm/v/@datacomvn/react-native-progress-and-modal?style=flat-square)
-![downloads](https://img.shields.io/npm/dm/@datacomvn/react-native-progress-and-modal?style=flat-square)
-![license](https://img.shields.io/npm/l/@datacomvn/react-native-progress-and-modal?style=flat-square)
+![npm version](https://img.shields.io/npm/v/@datacomvn/progress-and-modal?style=flat-square)
+![downloads](https://img.shields.io/npm/dm/@datacomvn/progress-and-modal?style=flat-square)
+![license](https://img.shields.io/npm/l/@datacomvn/progress-and-modal?style=flat-square)
 ![platform](https://img.shields.io/badge/platform-iOS%20%7C%20Android-lightgrey?style=flat-square)
 
 **🚀 Thư viện hiển thị Progress Loading, Lottie Animation và Toast thông minh cho React Native**
 
 *Được phát triển bởi Datacom Vietnam | Powered by Nitro Modules*
 
-[📚 Documentation](#-api-reference) • [🎯 Examples](#-examples) • [💬 Support](https://github.com/datacomvn/react-native-progress-and-modal/issues)
+[📚 Documentation](#-api-reference) • [🎯 Examples](#-examples) • [💬 Support](https://github.com/DeveloperDtc/react-native-progress-and-modal/issues)
 
 </div>
 
@@ -34,13 +34,13 @@
 
 ```bash
 # NPM
-npm install @datacomvn/react-native-progress-and-modal react-native-nitro-modules
+npm install @datacomvn/progress-and-modal react-native-nitro-modules
 
 # Yarn
-yarn add @datacomvn/react-native-progress-and-modal react-native-nitro-modules
+yarn add @datacomvn/progress-and-modal react-native-nitro-modules
 
 # PNPM
-pnpm add @datacomvn/react-native-progress-and-modal react-native-nitro-modules
+pnpm add @datacomvn/progress-and-modal react-native-nitro-modules
 ```
 
 ### iOS Setup
@@ -63,7 +63,7 @@ import {
   showLoading,
   hideLoading,
   showToast,
-} from '@datacomvn/react-native-progress-and-modal';
+} from '@datacomvn/progress-and-modal';
 
 // Cấu hình toàn cục (tùy chọn)
 configure({
@@ -315,7 +315,7 @@ Chúng tôi rất hoan nghênh các đóng góp! Xem [CONTRIBUTING.md](CONTRIBUT
 
 ```bash
 # Clone repository
-git clone https://github.com/datacomvn/react-native-progress-and-modal.git
+git clone https://github.com/DeveloperDtc/react-native-progress-and-modal.git
 cd react-native-progress-and-modal
 
 # Install dependencies
@@ -350,6 +350,6 @@ MIT License - xem [LICENSE](LICENSE) để biết thêm chi tiết.
 
 **Made with ❤️ by [Datacom Vietnam](https://datacom.vn)**
 
-[🌟 Star us on GitHub](https://github.com/datacomvn/react-native-progress-and-modal) • [🐛 Report Issues](https://github.com/datacomvn/react-native-progress-and-modal/issues) • [💬 Discussions](https://github.com/datacomvn/react-native-progress-and-modal/discussions)
+[🌟 Star us on GitHub](https://github.com/DeveloperDtc/react-native-progress-and-modal) • [🐛 Report Issues](https://github.com/DeveloperDtc/react-native-progress-and-modal/issues) • [💬 Discussions](https://github.com/DeveloperDtc/react-native-progress-and-modal/discussions)
 
 </div>
