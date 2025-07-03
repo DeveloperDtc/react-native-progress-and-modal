@@ -8,8 +8,8 @@ PODS:
   - hermes-engine (0.78.2):
     - hermes-engine/Pre-built (= 0.78.2)
   - hermes-engine/Pre-built (0.78.2)
-  - lottie-ios (4.5.1)
-  - NitroModules (0.26.2):
+  - lottie-ios (4.5.2)
+  - NitroModules (0.26.3):
     - DoubleConversion
     - glog
     - hermes-engine
@@ -32,7 +32,7 @@ PODS:
     - ReactCommon/turbomodule/bridging
     - ReactCommon/turbomodule/core
     - Yoga
-  - ProgressAndModal (0.1.15):
+  - ProgressAndModal (0.1.16):
     - DoubleConversion
     - glog
     - hermes-engine
@@ -1802,9 +1802,9 @@ SPEC CHECKSUMS:
   fmt: a40bb5bd0294ea969aaaba240a927bd33d878cdd
   glog: eb93e2f488219332457c3c4eafd2738ddc7e80b8
   hermes-engine: 2771b98fb813fdc6f92edd7c9c0035ecabf9fee7
-  lottie-ios: 248b380fa1b97d18e792c37d90da7ab2aa0d6562
-  NitroModules: 39248e88212416d858a4f4561cf719c6cc8ef900
-  ProgressAndModal: 46ef65d685b80f0455b25ccd6712375873f1332f
+  lottie-ios: 96784afc26ea031d3e2b6cae342a4b8915072489
+  NitroModules: 32179fb5810f55a2ebc5b51289c412beab883769
+  ProgressAndModal: 1bb666177c1899f49aea53c24eec8f5559736534
   RCT-Folly: e78785aa9ba2ed998ea4151e314036f6c49e6d82
   RCTDeprecation: be794de7dc6ed8f9f7fbf525f86e7651b8b68746
   RCTRequired: a83787b092ec554c2eb6019ff3f5b8d125472b3b
