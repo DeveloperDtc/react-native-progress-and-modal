@@ -9,7 +9,7 @@ PODS:
     - hermes-engine/Pre-built (= 0.78.2)
   - hermes-engine/Pre-built (0.78.2)
   - lottie-ios (4.5.2)
-  - NitroModules (0.26.3):
+  - NitroModules (0.29.6):
     - DoubleConversion
     - glog
     - hermes-engine
@@ -1803,7 +1803,7 @@ SPEC CHECKSUMS:
   glog: eb93e2f488219332457c3c4eafd2738ddc7e80b8
   hermes-engine: 2771b98fb813fdc6f92edd7c9c0035ecabf9fee7
   lottie-ios: 96784afc26ea031d3e2b6cae342a4b8915072489
-  NitroModules: 32179fb5810f55a2ebc5b51289c412beab883769
+  NitroModules: c23021e00f985a6b5e1e6e1b56439f0f1ec435d7
   ProgressAndModal: 1bb666177c1899f49aea53c24eec8f5559736534
   RCT-Folly: e78785aa9ba2ed998ea4151e314036f6c49e6d82
   RCTDeprecation: be794de7dc6ed8f9f7fbf525f86e7651b8b68746
