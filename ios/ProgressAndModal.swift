@@ -7,9 +7,17 @@ class ProgressAndModal: HybridProgressAndModalSpec {
 
   private static let loadingViewTag = 9999
   private static let lottieViewTag = 9998
+  private static let toastViewTag = 9997
 
   private static var loadingCount: Int = 0
   private static var loadingView: UIView?
+
+  // Keyboard handling for toast
+  private static var keyboardObservers: [NSObjectProtocol] = []
+  private static var keyboardHeight: CGFloat = 0
+  private static var currentToastView: UIView?
+  private static var isKeyboardHandlingSetup = false
+  private static var pendingFindToastWorkItems: [DispatchWorkItem] = []
 
   private var indicatorColor = UIColor.darkGray
   private var backgroundAlpha = 0.2
@@ -245,8 +253,13 @@ class ProgressAndModal: HybridProgressAndModalSpec {
   }
 
   public func showToast(params: PAM_ToastParams) {
-    DispatchQueue.main.async {
-      guard let window = self.getKeyWindow() else { return }
+    DispatchQueue.main.async { [weak self] in
+      guard let self = self,
+            let window = self.getKeyWindow() else { return }
+      
+      // Setup keyboard observers if needed
+      ProgressAndModal.setupKeyboardObserversIfNeeded()
+      
       let ms = Double(params.duration ?? 2000)
       let duration: TimeInterval = ms / 1000.0
       var style = ToastStyle()
@@ -267,16 +280,291 @@ class ProgressAndModal: HybridProgressAndModalSpec {
       }
       ToastManager.shared.isTapToDismissEnabled = true
       ToastManager.shared.isQueueEnabled = true
+      
+      // Cancel any pending findToast operations
+      ProgressAndModal.pendingFindToastWorkItems.forEach { $0.cancel() }
+      ProgressAndModal.pendingFindToastWorkItems.removeAll()
+      
+      // Clear previous toast view reference to avoid conflicts
+      if let previousToast = ProgressAndModal.currentToastView {
+        // Only reset if toast is still in window
+        if previousToast.superview != nil && previousToast.window != nil {
+          // Reset transform of previous toast if still exists
+          // Use UIView.animate with beginFromCurrentState to smoothly transition
+          UIView.animate(
+            withDuration: 0.2,
+            delay: 0,
+            options: [.beginFromCurrentState, .curveEaseOut],
+            animations: {
+              previousToast.transform = .identity
+            }
+          )
+        }
+        ProgressAndModal.currentToastView = nil
+      }
+      
+      // Show toast with completion handler to track and update position
       window.makeToast(
         params.message,
         duration: duration,
         position: .bottom,
         title: nil,
         image: imageToShow,
-        style: style,
-        completion: nil
-      )
+        style: style
+      ) { [weak self] _ in
+        // Cleanup toast view reference and reset transform when dismissed
+        if let toastView = ProgressAndModal.currentToastView,
+           toastView.superview != nil,
+           toastView.window != nil {
+          // Only reset transform if toast view is still in view hierarchy
+          UIView.animate(withDuration: 0.2) {
+            toastView.transform = .identity
+          }
+        }
+        ProgressAndModal.currentToastView = nil
+      }
+      
+      // Find and track toast view after a short delay to ensure it's added to window
+      // Use multiple attempts with increasing delay to handle different timing scenarios
+      var attemptCount = 0
+      let maxAttempts = 3
+      let delays: [TimeInterval] = [0.05, 0.15, 0.3]
+      
+      // Use weak reference to window to avoid retain cycle
+      weak var weakWindow = window
+      
+      func findToast() {
+        guard attemptCount < maxAttempts,
+              let window = weakWindow else {
+          return
+        }
+        
+        let currentAttempt = attemptCount
+        attemptCount += 1
+        
+        let workItem = DispatchWorkItem {
+          // Cleanup function to remove this work item
+          defer {
+            // Remove this work item from pending list when done
+            if let index = ProgressAndModal.pendingFindToastWorkItems.firstIndex(where: { $0 === workItem }) {
+              ProgressAndModal.pendingFindToastWorkItems.remove(at: index)
+            }
+          }
+          
+          // Verify window is still valid
+          guard let window = weakWindow else {
+            return
+          }
+          
+          // Check if work item was cancelled
+          guard !workItem.isCancelled else {
+            return
+          }
+          
+          // Check if toast was already found by previous attempt
+          if let existingToast = ProgressAndModal.currentToastView,
+             existingToast.superview == window,
+             !existingToast.isHidden,
+             existingToast.alpha > 0 {
+            ProgressAndModal.updateToastPositionIfNeeded()
+            return
+          }
+          
+          // Try to find toast view
+          ProgressAndModal.findAndTrackToastView(in: window)
+          
+          // If found, update position; otherwise try again
+          if ProgressAndModal.currentToastView != nil {
+            ProgressAndModal.updateToastPositionIfNeeded()
+          } else if currentAttempt < maxAttempts - 1 {
+            // Only retry if we haven't reached max attempts
+            // Cleanup current work item before creating new one to avoid accumulation
+            findToast()
+          }
+          // If max attempts reached, defer will cleanup automatically
+        }
+        
+        // Store work item so we can cancel it if needed
+        ProgressAndModal.pendingFindToastWorkItems.append(workItem)
+        
+        DispatchQueue.main.asyncAfter(deadline: .now() + delays[currentAttempt], execute: workItem)
+      }
+      
+      findToast()
     }
+  }
+  
+  // MARK: - Keyboard Handling
+  
+  /// Setup keyboard observers to track keyboard show/hide events
+  private static func setupKeyboardObserversIfNeeded() {
+    guard !isKeyboardHandlingSetup else { return }
+    isKeyboardHandlingSetup = true
+    
+    // Observer for keyboard will show
+    let willShowObserver = NotificationCenter.default.addObserver(
+      forName: UIResponder.keyboardWillShowNotification,
+      object: nil,
+      queue: .main
+    ) { notification in
+      guard let keyboardFrame = notification.userInfo?[UIResponder.keyboardFrameEndUserInfoKey] as? CGRect else {
+        return
+      }
+      
+      // Get keyboard animation duration to sync our animation
+      let animationDuration = (notification.userInfo?[UIResponder.keyboardAnimationDurationUserInfoKey] as? NSNumber)?.doubleValue ?? 0.25
+      
+      // keyboardFrame is in screen coordinates (UIScreen.main.bounds)
+      // Calculate keyboard height from screen bottom
+      let screenHeight = UIScreen.main.bounds.height
+      let keyboardHeight = max(0, screenHeight - keyboardFrame.origin.y)
+      
+      // However, we need keyboard height relative to the window where toast is displayed
+      // Get the window where toast is currently showing
+      if let toastView = ProgressAndModal.currentToastView,
+         let toastWindow = toastView.window,
+         toastView.superview == toastWindow {
+        // keyboardFrame is in screen coordinates
+        // Convert to window coordinates to get accurate height
+        // The keyboard frame's origin.y represents the top of keyboard in screen coordinates
+        // We need to find how much of the window is covered by keyboard
+        
+        // Get window's frame in screen coordinates
+        // Convert window bounds to screen coordinate space
+        let windowFrameInScreen = toastWindow.convert(toastWindow.bounds, to: UIScreen.main.coordinateSpace)
+        
+        // Calculate how much keyboard overlaps with window
+        // keyboardFrame.origin.y is the top of keyboard in screen coordinates
+        // windowFrameInScreen.maxY is the bottom of window in screen coordinates
+        let keyboardTopInScreen = keyboardFrame.origin.y
+        let windowBottomInScreen = windowFrameInScreen.maxY
+        
+        // Keyboard height relative to window = distance from window bottom to keyboard top
+        // Ensure we don't get negative values
+        let keyboardHeightInWindow = max(0, windowBottomInScreen - keyboardTopInScreen)
+        
+        ProgressAndModal.keyboardHeight = keyboardHeightInWindow
+        ProgressAndModal.updateToastPositionIfNeeded(animationDuration: animationDuration)
+      } else {
+        // Fallback: use screen-based calculation
+        ProgressAndModal.keyboardHeight = keyboardHeight
+        ProgressAndModal.updateToastPositionIfNeeded(animationDuration: animationDuration)
+      }
+    }
+    
+    // Observer for keyboard will hide
+    let willHideObserver = NotificationCenter.default.addObserver(
+      forName: UIResponder.keyboardWillHideNotification,
+      object: nil,
+      queue: .main
+    ) { notification in
+      // Get keyboard animation duration to sync our animation
+      let animationDuration = (notification.userInfo?[UIResponder.keyboardAnimationDurationUserInfoKey] as? NSNumber)?.doubleValue ?? 0.25
+      
+      ProgressAndModal.keyboardHeight = 0
+      ProgressAndModal.updateToastPositionIfNeeded(animationDuration: animationDuration)
+    }
+    
+    keyboardObservers = [willShowObserver, willHideObserver]
+  }
+  
+  /// Find toast view in window and track it for position updates
+  private static func findAndTrackToastView(in window: UIWindow) {
+    // Don't overwrite if we already have a valid toast view
+    if let existingToast = currentToastView,
+       existingToast.superview == window,
+       !existingToast.isHidden,
+       existingToast.alpha > 0 {
+      return
+    }
+    
+    // Toast-Swift adds toast views to window, find the most recent one
+    // Toast views are typically added as subviews with specific characteristics
+    // We look for views that:
+    // 1. Are not our tagged views (loading, lottie, or previous toast)
+    // 2. Are positioned near bottom of screen
+    // 3. Contain a UILabel (toast message)
+    // 4. Have reasonable size (not full screen)
+    
+    let candidateViews = window.subviews.filter { view in
+      // Skip our own tagged views
+      guard view.tag != loadingViewTag &&
+            view.tag != lottieViewTag &&
+            view.tag != toastViewTag else {
+        return false
+      }
+      
+      // Must be visible
+      guard view.alpha > 0 && !view.isHidden else {
+        return false
+      }
+      
+      // Must be in lower portion of screen (where toast typically appears)
+      guard view.frame.minY > window.bounds.height * 0.3 else {
+        return false
+      }
+      
+      // Must not be too tall (toast is small)
+      guard view.frame.height < window.bounds.height * 0.3 else {
+        return false
+      }
+      
+      // Must contain a UILabel with text (toast message)
+      func containsLabel(in view: UIView) -> Bool {
+        if let label = view as? UILabel, !(label.text?.isEmpty ?? true) {
+          return true
+        }
+        return view.subviews.contains { containsLabel(in: $0) }
+      }
+      
+      return containsLabel(in: view)
+    }
+    
+    // Get the most recently added view (likely the toast)
+    // Views are typically added in order, so last one is most recent
+    // But also check by checking which one is closest to bottom
+    let sortedViews = candidateViews.sorted { view1, view2 in
+      // Prefer view closer to bottom of screen
+      return view1.frame.maxY > view2.frame.maxY
+    }
+    
+    if let toast = sortedViews.first {
+      toast.tag = toastViewTag
+      currentToastView = toast
+    }
+  }
+  
+  /// Update toast position based on current keyboard height
+  private static func updateToastPositionIfNeeded(animationDuration: TimeInterval = 0.25) {
+    guard let toastView = currentToastView,
+          let window = toastView.window,
+          toastView.superview == window else {
+      // Toast view is no longer valid, clear reference
+      currentToastView = nil
+      return
+    }
+    
+    // Calculate offset: move toast up by keyboard height + some padding
+    let offset = keyboardHeight > 0 ? -(keyboardHeight + 16) : 0
+    
+    // Animate position change with keyboard animation duration
+    UIView.animate(
+      withDuration: animationDuration,
+      delay: 0,
+      options: [.curveEaseOut, .beginFromCurrentState, .allowUserInteraction],
+      animations: {
+        toastView.transform = CGAffineTransform(translationX: 0, y: offset)
+      }
+    )
+  }
+  
+  /// Cleanup keyboard observers (can be called when needed)
+  private static func removeKeyboardObservers() {
+    keyboardObservers.forEach {
+      NotificationCenter.default.removeObserver($0)
+    }
+    keyboardObservers.removeAll()
+    isKeyboardHandlingSetup = false
   }
 
   private func makeLabel(
