@@ -20,16 +20,38 @@ import androidx.core.content.ContextCompat
 import com.google.android.material.snackbar.Snackbar
 import android.view.View
 import android.content.res.ColorStateList
+import android.view.WindowInsets
+import androidx.core.view.ViewCompat
+import androidx.core.view.WindowInsetsCompat
+import android.os.Handler
+import android.os.Looper
+import androidx.appcompat.widget.LinearLayoutCompat
+import android.graphics.drawable.GradientDrawable
+import android.widget.ImageView
+import android.view.animation.AccelerateDecelerateInterpolator
 
 @DoNotStrip
 class ProgressAndModal : HybridProgressAndModalSpec() {
   private val loadingViewTag = 9999
   private val lottieViewTag = 9998
+  private val toastContainerTag = 9997
 
   companion object {
     private var loadingCount: Int = 0
     private var backgroundColor: String = "#29000000"
     private var indicatorColor: String = "#666666"
+
+    // Toast queue state
+    private val toastQueue: MutableList<View> = mutableListOf()
+    private val toastTimers: MutableMap<View, Runnable> = mutableMapOf()
+    private val handler = Handler(Looper.getMainLooper())
+    private var toastContainer: FrameLayout? = null
+
+    // Utility to get navigation bar height (fallback)
+    private fun getNavigationBarHeight(activity: Activity): Int {
+      val resId = activity.resources.getIdentifier("navigation_bar_height", "dimen", "android")
+      return if (resId > 0) activity.resources.getDimensionPixelSize(resId) else 0
+    }
   }
 
   private fun getActivity(): Activity? {
@@ -74,6 +96,13 @@ class ProgressAndModal : HybridProgressAndModalSpec() {
 
     params.indicatorColor?.let { color ->
       indicatorColor = color
+    }
+
+    // Khởi tạo container và listener insets sớm khi app start (nếu có activity)
+    getActivity()?.let { activity ->
+      activity.runOnUiThread {
+        ensureToastContainer(activity)
+      }
     }
   }
 
@@ -290,39 +319,195 @@ class ProgressAndModal : HybridProgressAndModalSpec() {
   override fun showToast(params: PAM_ToastParams) {
     val activity = getActivity() ?: return
     activity.runOnUiThread {
-      val rootView = activity.findViewById<View>(android.R.id.content)
-      val message = params.message
+      ensureToastContainer(activity)
+
       val durationMs = params.duration?.toInt() ?: 2000
-      val length = if (durationMs <= 2000) Snackbar.LENGTH_SHORT else Snackbar.LENGTH_LONG
+      val toastView = buildToastView(activity, params)
 
-      val snackbar = Snackbar.make(rootView, message, length)
-      val snackView = snackbar.view
-      snackView.setBackgroundColor(params.backgroundColor.toColorInt())
-      val textView = snackView.findViewById<TextView>(com.google.android.material.R.id.snackbar_text)
-      textView.setTextColor(params.textColor.toColorInt())
-      // Apply custom font size if provided (dp from JS, convert to px)
-      params.fontSize?.let { sizeDp ->
-        textView.setTextSize(TypedValue.COMPLEX_UNIT_DIP, sizeDp.toFloat())
-      }
+      // Base stacking offset (container already accounts for keyboard via insets)
+      val stackOffset = pxToDp(activity, 8f) * toastQueue.size
+      toastView.alpha = 0f
+      toastView.translationY = -stackOffset
 
-      params.image?.let { name ->
-        val resId = activity.resources.getIdentifier(name, "drawable", activity.packageName)
-        if (resId != 0) {
-          ContextCompat.getDrawable(activity, resId)?.mutate()?.let { icon ->
-            // Convert imageSize from dp (as measured in Figma) to actual pixels, default 24dp
-            val dpSize = params.imageSize?.toFloat() ?: 24f
-            val pxSize = pxToDp(activity, dpSize).toInt()
-            icon.setBounds(0, 0, pxSize, pxSize)
-            // Apply as compound drawable
-            textView.setCompoundDrawables(icon, null, null, null)
-            textView.compoundDrawablePadding = pxToDp(activity, 8f).toInt()
-            // Center icon and text vertically on same row
-            textView.gravity = Gravity.CENTER_VERTICAL
-          }
+      toastContainer?.addView(
+        toastView,
+        FrameLayout.LayoutParams(
+          ViewGroup.LayoutParams.MATCH_PARENT,
+          ViewGroup.LayoutParams.WRAP_CONTENT
+        ).apply {
+          gravity = Gravity.BOTTOM
+          setMargins(
+            pxToDp(activity, 16f).toInt(),
+            pxToDp(activity, 8f).toInt(),
+            pxToDp(activity, 16f).toInt(),
+            pxToDp(activity, 8f).toInt()
+          )
         }
-      }
+      )
 
-      snackbar.show()
+      toastQueue.add(toastView)
+      updateToastPositions(activity)
+
+      // Fade in only
+      toastView.animate()
+        .alpha(1f)
+        .setDuration(250)
+        .setInterpolator(AccelerateDecelerateInterpolator())
+        .start()
+
+      // Auto dismiss
+      val hideRunnable = Runnable { hideToast(toastView, activity) }
+      toastTimers[toastView] = hideRunnable
+      handler.postDelayed(hideRunnable, durationMs.toLong())
     }
+  }
+
+  private fun hideToast(toast: View, activity: Activity) {
+    if (!toastQueue.contains(toast)) return
+    toastTimers.remove(toast)?.let { handler.removeCallbacks(it) }
+
+    toast.animate()
+      .alpha(0f)
+      .setDuration(200)
+      .withEndAction {
+        toastContainer?.removeView(toast)
+        toastQueue.remove(toast)
+        updateToastPositions(activity)
+      }
+      .start()
+  }
+
+  private fun ensureToastContainer(activity: Activity) {
+    if (toastContainer != null && toastContainer?.parent != null) {
+      // Refresh padding with current insets even when container already exists
+      applyCurrentInsetsPadding(activity, toastContainer!!)
+      return
+    }
+    val decor = activity.window.decorView as ViewGroup
+    val existing = decor.findViewWithTag<FrameLayout>(toastContainerTag)
+    if (existing != null) {
+      toastContainer = existing
+      applyCurrentInsetsPadding(activity, existing)
+      return
+    }
+    val container = FrameLayout(activity).apply {
+      tag = toastContainerTag
+      layoutParams = FrameLayout.LayoutParams(
+        ViewGroup.LayoutParams.MATCH_PARENT,
+        ViewGroup.LayoutParams.MATCH_PARENT
+      )
+      isClickable = false
+      isFocusable = false
+      clipToPadding = false
+      clipChildren = false
+    }
+
+    ViewCompat.setOnApplyWindowInsetsListener(container) { v, insets ->
+      val imeBottom = insets.getInsets(WindowInsetsCompat.Type.ime()).bottom
+      val sysBottom = insets.getInsets(WindowInsetsCompat.Type.systemBars()).bottom
+      val bottomInset = maxOf(imeBottom, sysBottom)
+      v.setPadding(
+        v.paddingLeft,
+        v.paddingTop,
+        v.paddingRight,
+        bottomInset + pxToDp(activity, 24f).toInt() // keep toast above keyboard/nav with padding
+      )
+      updateToastPositions(activity)
+      insets
+    }
+
+    // Áp dụng padding ngay lần đầu dựa trên insets hiện tại (hoặc nav bar fallback)
+    applyCurrentInsetsPadding(activity, container)
+
+    decor.addView(container)
+    toastContainer = container
+  }
+
+  private fun applyCurrentInsetsPadding(activity: Activity, container: FrameLayout) {
+    val rootInsets = ViewCompat.getRootWindowInsets(container)
+    val imeBottom = rootInsets?.getInsets(WindowInsetsCompat.Type.ime())?.bottom ?: 0
+    val sysBottom = rootInsets?.getInsets(WindowInsetsCompat.Type.systemBars())?.bottom ?: getNavigationBarHeight(activity)
+    val bottomInset = maxOf(imeBottom, sysBottom)
+    container.setPadding(
+      container.paddingLeft,
+      container.paddingTop,
+      container.paddingRight,
+      bottomInset + pxToDp(activity, 24f).toInt()
+    )
+  }
+
+  private fun updateToastPositions(activity: Activity) {
+    // Keep only latest 3 toasts visible (remove immediately to avoid animation recursion)
+    while (toastQueue.size > 3) {
+      toastQueue.firstOrNull()?.let { oldest ->
+        toastTimers.remove(oldest)?.let { handler.removeCallbacks(it) }
+        toastContainer?.removeView(oldest)
+        toastQueue.remove(oldest)
+      }
+    }
+
+    // Newest at end of queue; displayIndex = 0 for newest
+    toastQueue.forEachIndexed { index, view ->
+      val displayIndex = toastQueue.size - 1 - index // 0 = newest
+      val stackOffset = pxToDp(activity, 8f) * displayIndex
+      val scale = maxOf(0.94f, 1.0f - 0.03f * displayIndex)
+      view.translationY = -stackOffset
+      view.scaleX = scale
+      view.scaleY = scale
+      // Newest (displayIndex = 0) must be on top -> larger Z
+      view.translationZ = pxToDp(activity, 6f) + (toastQueue.size - 1 - displayIndex) * 0.1f
+    }
+    // Bring newest (last added) to front
+    toastQueue.lastOrNull()?.bringToFront()
+  }
+
+  private fun buildToastView(activity: Activity, params: PAM_ToastParams): View {
+    val container = LinearLayoutCompat(activity).apply {
+      orientation = LinearLayoutCompat.HORIZONTAL
+      gravity = Gravity.CENTER_VERTICAL
+      background = GradientDrawable().apply {
+        cornerRadius = pxToDp(activity, 12f)
+        setColor(params.backgroundColor.toColorInt())
+      }
+      elevation = pxToDp(activity, 8f)
+      setPadding(
+        pxToDp(activity, 14f).toInt(),
+        pxToDp(activity, 12f).toInt(),
+        pxToDp(activity, 14f).toInt(),
+        pxToDp(activity, 12f).toInt()
+      )
+      layoutParams = LinearLayoutCompat.LayoutParams(
+        ViewGroup.LayoutParams.MATCH_PARENT,
+        ViewGroup.LayoutParams.WRAP_CONTENT
+      )
+    }
+
+    params.image?.let { name ->
+      val resId = activity.resources.getIdentifier(name, "drawable", activity.packageName)
+      if (resId != 0) {
+        val iv = ImageView(activity)
+        val size = pxToDp(activity, params.imageSize?.toFloat() ?: 24f).toInt()
+        iv.setImageDrawable(ContextCompat.getDrawable(activity, resId))
+        val lp = LinearLayoutCompat.LayoutParams(size, size)
+        lp.marginEnd = pxToDp(activity, 8f).toInt()
+        iv.layoutParams = lp
+        container.addView(iv)
+      }
+    }
+
+    val tv = TextView(activity).apply {
+      text = params.message
+      setTextColor(params.textColor.toColorInt())
+      setTextSize(TypedValue.COMPLEX_UNIT_SP, (params.fontSize ?: 14).toFloat())
+      gravity = Gravity.CENTER_VERTICAL
+      layoutParams = LinearLayoutCompat.LayoutParams(
+        0,
+        ViewGroup.LayoutParams.WRAP_CONTENT,
+        1f
+      )
+    }
+    container.addView(tv)
+
+    return container
   }
 }

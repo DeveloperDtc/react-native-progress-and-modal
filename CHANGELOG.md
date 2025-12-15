@@ -7,6 +7,17 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.1.18] - 2025-12-15
+
+### Added
+- Toast overlay container cho iOS & Android, tự động dịch theo keyboard/navigation bar ngay cả khi keyboard đã mở sẵn.
+- Toast queue mới (tối đa 3 toast) với stacking, scale, shadow, z-index để toast mới nhất luôn nằm trên cùng.
+
+### Changed
+- iOS: Toast chuyển sang fade-in đơn giản, bỏ animation chồng chéo của Toast-Swift.
+- Android: Thay Snackbar bằng view tùy chỉnh, bảo đảm đồng bộ UX với iOS và tránh bị nav/keyboard che.
+- Cập nhật `react-native-nitro-modules` lên bản 0.29.6 và đồng bộ lại native bridge.
+
 ## [0.1.17] - 2025-09-26
 
 ### Changed

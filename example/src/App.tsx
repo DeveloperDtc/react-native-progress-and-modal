@@ -1,14 +1,30 @@
 import {
+  configure,
   hideLoading,
   showLoading,
   showToast,
 } from '@datacomvn/progress-and-modal';
 // import { NavigationContainer, useNavigation } from '@react-navigation/native';
 // import { createNativeStackNavigator } from '@react-navigation/native-stack';
-import { Button, StyleSheet, View } from 'react-native';
+import { useState } from 'react';
+import {
+  Button,
+  KeyboardAvoidingView,
+  Platform,
+  ScrollView,
+  StyleSheet,
+  TextInput,
+  View,
+} from 'react-native';
+
+configure({
+  backgroundAlpha: 0.25,
+  indicatorColor: '#FFFFFF',
+});
 
 function HomeScreen() {
   // const { navigate } = useNavigation();
+  const [inputText, setInputText] = useState('');
 
   const _showLoading = () => {
     showLoading();
@@ -42,18 +58,56 @@ function HomeScreen() {
     });
   };
 
-  return (
-    <View style={styles.container}>
-      <Button title="Show Loading" onPress={_showLoading} />
-      <Button title="Show Lottie" onPress={_showLottie} />
-      <Button title="Show Toast" onPress={_showToast} />
+  const _showToastWithKeyboard = () => {
+    // Show toast when keyboard is open to test keyboard handling
+    showToast({
+      message: 'Toast with keyboard open! 🎉',
+      backgroundColor: '#4CAF50',
+      textColor: '#FFFFFF',
+      duration: 3000,
+    });
+  };
 
-      {/* <Button
-        title="Nav to FormSheet"
-        // @ts-ignore
-        onPress={() => navigate('FormSheet')}
-      /> */}
-    </View>
+  return (
+    <KeyboardAvoidingView
+      style={styles.container}
+      behavior={Platform.OS === 'ios' ? 'padding' : 'height'}
+      keyboardVerticalOffset={Platform.OS === 'ios' ? 0 : 20}
+    >
+      <ScrollView
+        contentContainerStyle={styles.scrollContent}
+        keyboardShouldPersistTaps="handled"
+      >
+        <TextInput
+          style={styles.input}
+          placeholder="Type here to open keyboard..."
+          value={inputText}
+          onChangeText={setInputText}
+          placeholderTextColor="#999"
+        />
+        <View style={styles.buttonContainer}>
+          <Button title="Show Loading" onPress={_showLoading} />
+        </View>
+        <View style={styles.buttonContainer}>
+          <Button title="Show Lottie" onPress={_showLottie} />
+        </View>
+        <View style={styles.buttonContainer}>
+          <Button title="Show Toast" onPress={_showToast} />
+        </View>
+        <View style={styles.buttonContainer}>
+          <Button
+            title="Show Toast (Keyboard Test)"
+            onPress={_showToastWithKeyboard}
+          />
+        </View>
+
+        {/* <Button
+          title="Nav to FormSheet"
+          // @ts-ignore
+          onPress={() => navigate('FormSheet')}
+        /> */}
+      </ScrollView>
+    </KeyboardAvoidingView>
   );
 }
 
@@ -142,8 +196,29 @@ export default function App() {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
+  },
+  scrollContent: {
+    flexGrow: 1,
     alignItems: 'center',
     justifyContent: 'center',
-    rowGap: 30,
+    padding: 20,
+    gap: 20,
+  },
+  input: {
+    width: '100%',
+    maxWidth: 300,
+    height: 50,
+    borderWidth: 1,
+    borderColor: '#ccc',
+    borderRadius: 8,
+    paddingHorizontal: 15,
+    fontSize: 16,
+    backgroundColor: '#fff',
+    marginBottom: 10,
+  },
+  buttonContainer: {
+    width: '100%',
+    maxWidth: 300,
+    marginVertical: 5,
   },
 });
