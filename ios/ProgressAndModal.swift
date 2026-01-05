@@ -428,6 +428,9 @@ class ProgressAndModal: HybridProgressAndModalSpec {
     // Nếu đã tồn tại trên đúng window, cập nhật position một lần rồi trả về
     if let existing = toastContainer, existing.superview === window {
       toastContainerWindow = window
+      // Đảm bảo container luôn ở trên cùng (kể cả khi có modal mới xuất hiện)
+      existing.layer.zPosition = CGFloat.greatestFiniteMagnitude
+      window.bringSubviewToFront(existing)
       // đảm bảo constraint có giá trị đúng ngay cả khi keyboard đã mở sẵn
       let kb = checkKeyboardState(for: window)
       updateToastContainerPosition(for: window, animated: false, overrideState: kb)
@@ -438,7 +441,10 @@ class ProgressAndModal: HybridProgressAndModalSpec {
     container.translatesAutoresizingMaskIntoConstraints = false
     container.backgroundColor = .clear
     container.isUserInteractionEnabled = false
+    // Đảm bảo container đè lên tất cả các view khác (kể cả modal/formsheet)
+    container.layer.zPosition = CGFloat.greatestFiniteMagnitude
     window.addSubview(container)
+    window.bringSubviewToFront(container)
     NSLayoutConstraint.activate([
       container.leadingAnchor.constraint(equalTo: window.leadingAnchor),
       container.trailingAnchor.constraint(equalTo: window.trailingAnchor),
