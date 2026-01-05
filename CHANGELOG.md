@@ -7,6 +7,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.1.19] - 2025-01-02
+
+### Fixed
+- iOS: Đảm bảo toast container luôn đè lên tất cả các loại screen (formsheet, modal, card, ...) bằng cách set `zPosition` và `bringSubviewToFront` để đồng bộ với behavior của `showLoading`.
+
 ## [0.1.18] - 2025-12-15
 
 ### Added
