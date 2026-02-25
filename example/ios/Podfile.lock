@@ -38,7 +38,7 @@ PODS:
     - ReactCommon/turbomodule/core
     - SocketRocket
     - Yoga
-  - ProgressAndModal (0.2.0):
+  - ProgressAndModal (0.2.1):
     - boost
     - DoubleConversion
     - fast_float
@@ -2927,7 +2927,7 @@ SPEC CHECKSUMS:
   hermes-engine: 503eff20793d973b7dab987d8649254c7aad187c
   lottie-ios: 8f959969761e9c45d70353667d00af0e5b9cadb3
   NitroModules: 1ef0796714251dbdaea49af187e291d8b6a7c5ea
-  ProgressAndModal: abfb120fabb1b019a8ff3ac409fed1643b6e6754
+  ProgressAndModal: a41a4ad61f093642680229d1b7566ca76358374a
   RCT-Folly: 846fda9475e61ec7bcbf8a3fe81edfcaeb090669
   RCTDeprecation: 2b70c6e3abe00396cefd8913efbf6a2db01a2b36
   RCTRequired: f3540eee8094231581d40c5c6d41b0f170237a81
