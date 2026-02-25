@@ -127,14 +127,14 @@ const handleBasicLoading = async () => {
 ```typescript
 const handleLottieLoading = async () => {
   showLoading({
-    lottie: 'loading_animation',
+    lottie: require('./assets/loading_animation.json'),
     title: 'Đang xử lý dữ liệu',
     subtitle: 'Vui lòng chờ trong giây lát...',
   });
   
   await processData();
   
-  hideLoading({ lottie: 'loading_animation' });
+  hideLoading({ lottie: require('./assets/loading_animation.json') });
 };
 ```
 
@@ -147,7 +147,7 @@ const showSuccessToast = () => {
     backgroundColor: '#4CAF50',
     textColor: '#FFFFFF',
     fontSize: 16,
-    image: 'ic_success', // Icon success đã thêm vào native
+    image: require('./assets/ic_success.png'), // Truyền ảnh từ local bundle
     imageSize: 24,
     duration: 2500,
   });
@@ -158,7 +158,7 @@ const showErrorToast = () => {
     message: 'Không thể kết nối server',
     backgroundColor: '#F44336',
     textColor: '#FFFFFF',
-    image: 'ic_error',
+    image: require('./assets/ic_error.png'),
     imageSize: 24,
   });
 };
@@ -184,12 +184,12 @@ const handleReset = async () => {
   
   // Bắt đầu loading mới
   showLoading({ 
-    lottie: 'reset_animation',
+    lottie: require('./assets/reset_animation.json'),
     title: 'Đang reset...' 
   });
   
   await resetApplication();
-  hideLoading({ lottie: 'reset_animation' });
+  hideLoading({ lottie: require('./assets/reset_animation.json') });
 };
 ```
 
@@ -228,14 +228,14 @@ Hiển thị loading indicator.
 
 ```typescript
 interface PAM_LottieLoadingParams {
-  lottie: string;      // Tên file Lottie (bắt buộc nếu dùng Lottie)
-  title?: string;      // Tiêu đề hiển thị
-  subtitle?: string;   // Phụ đề hiển thị
+  lottie: any | string;      // Truyền require('./animation.json') hoặc tên string nếu đã chép vào Native Source
+  title?: string;            // Tiêu đề hiển thị
+  subtitle?: string;         // Phụ đề hiển thị
 }
 
 // Sử dụng
 showLoading(); // Loading mặc định
-showLoading({ lottie: 'my_animation', title: 'Loading...' }); // Lottie loading
+showLoading({ lottie: require('./my_animation.json'), title: 'Loading...' }); // Lottie loading
 ```
 
 ### `hideLoading(params?: PAM_LottieLoadingParams)`
@@ -244,7 +244,7 @@ showLoading({ lottie: 'my_animation', title: 'Loading...' }); // Lottie loading
 
 ```typescript
 hideLoading(); // Ẩn loading mặc định
-hideLoading({ lottie: 'my_animation' }); // Ẩn Lottie loading
+hideLoading({ lottie: require('./my_animation.json') }); // Ẩn Lottie loading
 ```
 
 ### `forceHideLoading()`
@@ -265,7 +265,7 @@ interface PAM_ToastParams {
   backgroundColor: string;   // Màu nền (bắt buộc)
   textColor: string;        // Màu chữ (bắt buộc)
   fontSize?: number;        // Kích thước font (dp)
-  image?: string;           // Tên file ảnh trong native
+  image?: any | string;     // Truyền require('./image.png') 
   imageSize?: number;       // Kích thước ảnh (dp), mặc định: 24
   duration?: number;        // Thời gian hiển thị (ms), mặc định: 2000
 }
@@ -273,42 +273,9 @@ interface PAM_ToastParams {
 
 ## 🎨 Cấu hình Assets
 
-### 📱 Thêm Lottie Files
+> [!TIP]
+> Bạn khuyến khích truyền thẳng `require('./path/to/asset')` qua params của thư viện để tận dụng Hot Reload và giảm dung lượng Native Bundle. Nếu bạn dùng string cũ tích hợp bằng tay vào Native Asset, hãy bỏ qua mục này để xem tham khảo.
 
-#### Android
-```bash
-# Tạo thư mục assets
-mkdir -p android/app/src/main/assets/lotties
-
-# Copy file .json vào thư mục
-cp your_animation.json android/app/src/main/assets/lotties/
-```
-
-#### iOS
-1. Mở Xcode
-2. Right-click `Resources` → `New Group` → Đặt tên `lotties`
-3. Right-click `lotties` → `Add Files...`
-4. Chọn file `.json`, check `Copy items if needed`
-
-### 🖼️ Thêm Toast Icons
-
-#### Android
-```bash
-# Tạo các thư mục density
-mkdir -p android/app/src/main/res/{drawable-mdpi,drawable-hdpi,drawable-xhdpi,drawable-xxhdpi,drawable-xxxhdpi}
-
-# Copy các file ảnh tương ứng
-cp ic_success_mdpi.png android/app/src/main/res/drawable-mdpi/ic_success.png
-cp ic_success_hdpi.png android/app/src/main/res/drawable-hdpi/ic_success.png
-# ... các density khác
-```
-
-#### iOS
-1. Mở Xcode
-2. Chọn `Images.xcassets`
-3. Right-click → `New Image Set`
-4. Đặt tên (ví dụ: `ic_success`)
-5. Drag & drop các file ảnh vào các slot tương ứng
 
 ## 🛠️ Troubleshooting
 

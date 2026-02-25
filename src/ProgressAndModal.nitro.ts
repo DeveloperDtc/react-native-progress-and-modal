@@ -1,12 +1,14 @@
 import type { HybridObject } from 'react-native-nitro-modules';
 
+export type PAM_NativeAssetSource = {
+  uri: string;
+  width?: number;
+  height?: number;
+  scale?: number;
+};
+
 export type PAM_LottieLoadingParams = {
-  /**
-   * truyền tên của file lottie
-   *
-   * này là file ở phía native, muốn thêm 1 lottie thì phải thêm ở native. Đọc README
-   */
-  lottie: string;
+  lottie: PAM_NativeAssetSource;
   title?: string;
   subtitle?: string;
 };
@@ -25,14 +27,8 @@ export type PAM_ToastParams = {
    * kích thước chữ của toast
    */
   fontSize?: number;
-  /**
-   * truyền tên của file ảnh
-   *
-   * này là file ở phía native, muốn thêm 1 ảnh thì phải thêm ở native. Đọc README
-   *
-   * nếu không truyền thì không hiển thị ảnh
-   */
-  image?: string;
+
+  image?: PAM_NativeAssetSource;
   /**
    * kích thước của ảnh, mặc định là 24 px
    */
@@ -57,8 +53,7 @@ export type PAM_ConfigParams = {
   backgroundAlpha?: number;
 };
 
-export interface ProgressAndModal
-  extends HybridObject<{ ios: 'swift'; android: 'kotlin' }> {
+export interface ProgressAndModal extends HybridObject<{ ios: 'swift'; android: 'kotlin' }> {
   configure(params: PAM_ConfigParams): void;
   /**
    * hiện 1 cái xoay ở giữa màn hình, nền trong suốt, hơi mờ
