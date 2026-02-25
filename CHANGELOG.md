@@ -7,6 +7,24 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.2.0] - 2026-02-25
+
+### Changed (Breaking Changes)
+- **API Split**: Tách `showLottie` và `hideLottie` thành API riêng biệt thay vì dùng chung `showLoading`/`hideLoading`. Điều này giúp API tường minh hơn và tránh nhầm lẫn giữa spinner loading và lottie loading.
+
+### Added
+- **Major Refactor (Platform Architecture)**: Tách mã nguồn Native (Android/iOS) thành các Manager tập trung (`LoadingManager`, `LottieManager`, `ToastManager`, `ViewUtils`). Giảm kích thước file chính từ 800+ dòng xuống còn <100 dòng.
+
+### Fixed
+- **Android**: Sửa lỗi không hiển thị Done Lottie do việc load animation bất đồng bộ.
+- **Android**: Khắc phục hiện tượng memory leak và state collision bằng cách chuyển state từ static (companion object) sang instance-level.
+- **Android**: Đổi tên hàm `pxToDp` thành `dpToPx` để phản ánh đúng logic chuyển đổi.
+- **iOS**: Sửa lỗi build scope window trong quá trình refactor.
+
+### Improved
+- Cải thiện quản lý render và logic animation trên cả hai nền tảng.
+- Loại bỏ các mã nguồn không sử dụng và tối ưu hóa hiệu suất bridge.
+
 ## [0.1.19] - 2025-01-02
 
 ### Fixed

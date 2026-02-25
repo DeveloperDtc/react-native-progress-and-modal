@@ -63,6 +63,8 @@ import {
   configure,
   showLoading,
   hideLoading,
+  showLottie,
+  hideLottie,
   forceHideLoading,
   showToast,
 } from '@datacomvn/progress-and-modal';
@@ -126,7 +128,7 @@ const handleBasicLoading = async () => {
 
 ```typescript
 const handleLottieLoading = async () => {
-  showLoading({
+  showLottie({
     lottie: require('./assets/loading_animation.json'),
     title: 'Đang xử lý dữ liệu',
     subtitle: 'Vui lòng chờ trong giây lát...',
@@ -134,7 +136,10 @@ const handleLottieLoading = async () => {
   
   await processData();
   
-  hideLoading({ lottie: require('./assets/loading_animation.json') });
+  hideLottie({ 
+    lottie: require('./assets/done_animation.json'),
+    title: 'Hoàn thành!',
+  });
 };
 ```
 
@@ -182,14 +187,17 @@ const handleForceStop = () => {
 const handleReset = async () => {
   forceHideLoading(); // Đảm bảo không có loading nào đang hiển thị
   
-  // Bắt đầu loading mới
-  showLoading({ 
+  // Bắt đầu lottie loading mới
+  showLottie({ 
     lottie: require('./assets/reset_animation.json'),
     title: 'Đang reset...' 
   });
   
   await resetApplication();
-  hideLoading({ lottie: require('./assets/reset_animation.json') });
+  hideLottie({ 
+    lottie: require('./assets/success_animation.json'),
+    title: 'Reset thành công!' 
+  });
 };
 ```
 
@@ -222,29 +230,41 @@ interface PAM_ConfigParams {
 }
 ```
 
-### `showLoading(params?: PAM_LottieLoadingParams)`
+### `showLoading()`
 
-Hiển thị loading indicator.
+Hiển thị spinner loading mặc định ở giữa màn hình.
+
+### `hideLoading()`
+
+Ẩn spinner loading mặc định.
+
+### `showLottie(params: PAM_LottieParams)`
+
+Hiển thị loading với Lottie animation.
 
 ```typescript
-interface PAM_LottieLoadingParams {
-  lottie: any | string;      // Truyền require('./animation.json') hoặc tên string nếu đã chép vào Native Source
-  title?: string;            // Tiêu đề hiển thị
-  subtitle?: string;         // Phụ đề hiển thị
+interface PAM_LottieParams {
+  lottie: any | string;      // require('./animation.json') hoặc tên asset native
+  title?: string;            // Tiêu đề
+  subtitle?: string;         // Phụ đề
 }
 
 // Sử dụng
-showLoading(); // Loading mặc định
-showLoading({ lottie: require('./my_animation.json'), title: 'Loading...' }); // Lottie loading
+showLottie({ 
+  lottie: require('./my_animation.json'), 
+  title: 'Đang tải...' 
+});
 ```
 
-### `hideLoading(params?: PAM_LottieLoadingParams)`
+### `hideLottie(params: PAM_LottieParams)`
 
-Ẩn loading indicator.
+Ẩn Lottie loading (thường dùng để hiển thị "Success/Done" animation trước khi đóng hẳn).
 
 ```typescript
-hideLoading(); // Ẩn loading mặc định
-hideLoading({ lottie: require('./my_animation.json') }); // Ẩn Lottie loading
+hideLottie({ 
+  lottie: require('./done.json'),
+  title: 'Xong!'
+});
 ```
 
 ### `forceHideLoading()`
