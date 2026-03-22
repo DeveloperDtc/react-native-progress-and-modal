@@ -7,6 +7,25 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.3.0] - 2026-03-23
+
+### Changed
+
+- **Dependencies**: Nâng cấp `react-native-nitro-modules` và `nitrogen` từ `0.33.9` lên `0.35.2`.
+- **Dependencies**: Nâng cấp `react-native` từ `0.83.0` lên `0.83.2`.
+- **Dependencies**: Cập nhật `@react-native/babel-preset`, `@react-native/eslint-config`, `@react-native/metro-config`, `@react-native/typescript-config` lên `0.83.2`.
+- **Example App**: Cập nhật `@react-navigation/native` lên `7.1.34`, `@react-navigation/native-stack` lên `7.14.6`, `react-native-safe-area-context` lên `5.7.0`.
+
+### Fixed
+
+- **Config**: Cập nhật cú pháp `autolinking` trong `nitro.json` từ deprecated `"swift"/"kotlin"` sang syntax mới `"ios"/"android"` với `{ language, implementationClassName }` (yêu cầu của nitrogen ≥ 0.35.x).
+
+## [0.2.1] - 2026-02-25
+
+### Fixed
+
+- Các bản vá nhỏ sau release 0.2.0.
+
 ## [0.2.0] - 2026-02-25
 
 ### Changed (Breaking Changes)
@@ -48,3 +67,15 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 - Android: Hỗ trợ 16 KB page size cho native libraries [Support 16 KB page sizes](https://developer.android.com/guide/practices/page-sizes).
+
+---
+
+## Version Links
+
+[Unreleased]: https://github.com/DeveloperDtc/react-native-progress-and-modal/compare/v0.3.0...HEAD
+[0.3.0]: https://github.com/DeveloperDtc/react-native-progress-and-modal/compare/v0.2.1...v0.3.0
+[0.2.1]: https://github.com/DeveloperDtc/react-native-progress-and-modal/compare/v0.2.0...v0.2.1
+[0.2.0]: https://github.com/DeveloperDtc/react-native-progress-and-modal/releases/tag/v0.2.0
+[0.1.19]: https://github.com/DeveloperDtc/react-native-progress-and-modal/releases/tag/v0.1.19
+[0.1.18]: https://github.com/DeveloperDtc/react-native-progress-and-modal/releases/tag/v0.1.18
+[0.1.17]: https://github.com/DeveloperDtc/react-native-progress-and-modal/releases/tag/v0.1.17
