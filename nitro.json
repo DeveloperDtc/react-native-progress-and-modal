@@ -9,8 +9,14 @@
   },
   "autolinking": {
     "ProgressAndModal": {
-      "swift": "ProgressAndModal",
-      "kotlin": "ProgressAndModal"
+      "ios": {
+        "language": "swift",
+        "implementationClassName": "ProgressAndModal"
+      },
+      "android": {
+        "language": "kotlin",
+        "implementationClassName": "ProgressAndModal"
+      }
     }
   },
   "ignorePaths": ["node_modules"]
