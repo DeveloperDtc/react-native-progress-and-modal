@@ -7,6 +7,16 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.4.0] - 2026-11-10
+
+### Changed
+
+- **Dependencies**: Nâng cấp `react-native` lên `0.88.1`, `react-native-nitro-modules` và `nitrogen` lên `0.37.2`.
+- **Dependencies**: Cập nhật `@react-native/babel-preset`, `@react-native/eslint-config`, `@react-native/jest-preset` lên `0.88.1`, `react` lên `19.3.0`, `typescript` lên `6.0.3`.
+- **Example App (Android)**: Nâng cấp Gradle Wrapper lên `9.0.0`, Android Gradle Plugin (AGP) lên `8.8.0`, cập nhật JNI adapter.
+- **Example App (iOS)**: Hỗ trợ iOS scene lifecycle, cấu hình `post_install` ép deployment target tối thiểu `15.1` cho toàn bộ Pod targets (bao gồm cả resource bundles) và thiết lập C++17 cho `fmt`.
+
+
 ## [0.3.0] - 2026-03-23
 
 ### Changed

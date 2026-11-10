@@ -39,7 +39,7 @@ PODS:
     - ReactCommon/turbomodule/core
     - ReactNativeDependencies
     - Yoga
-  - ProgressAndModal (0.3.0):
+  - ProgressAndModal (0.4.0):
     - hermes-engine
     - lottie-ios
     - NitroModules
@@ -2211,7 +2211,7 @@ SPEC CHECKSUMS:
   hermes-engine: 79484fc4e58f328d01b9339ef899ca633d3702ee
   lottie-ios: 8f959969761e9c45d70353667d00af0e5b9cadb3
   NitroModules: f1a11047ebbb0202a7d0033d6e99ad0527d34b00
-  ProgressAndModal: 6affdea1c243e1718b38319c9d220d5a040dd35f
+  ProgressAndModal: 7e09a3ec0c6207ed953026b1301326a67192a0d1
   RCT-Folly: 82921e585c0400eda46fac1068297aa9dfb035e4
   RCTDeprecation: c62b9b3fbf0d26b76755f3ebd1c913a4fb469dde
   RCTRequired: d0563e2484633b657976195f0543e180133afd3a
