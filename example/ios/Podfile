@@ -32,5 +32,26 @@ target 'ProgressAndModalExample' do
       :mac_catalyst_enabled => false,
       # :ccache_enabled => true
     )
+
+    # Đảm bảo tất cả target (bao gồm cả resource bundle targets như Toast-Swift-Toast-Swift, lottie-ios-LottiePrivacyInfo)
+    # đều có deployment target tối thiểu tương thích với Xcode SDK hiện tại.
+    min_ios = min_ios_version_supported
+    installer.pods_project.targets.each do |target|
+      target.build_configurations.each do |config|
+        current_target = config.build_settings['IPHONEOS_DEPLOYMENT_TARGET']
+        if current_target.nil? || current_target.to_f < min_ios.to_f
+          config.build_settings['IPHONEOS_DEPLOYMENT_TARGET'] = min_ios
+        end
+      end
+    end
+
+    # Workaround: Fix fmt consteval error on Apple Clang (Xcode 26+)
+    installer.pods_project.targets.each do |target|
+      if target.name == 'fmt'
+        target.build_configurations.each do |config|
+          config.build_settings['CLANG_CXX_LANGUAGE_STANDARD'] = 'c++17'
+        end
+      end
+    end
   end
 end
